@@ -31,7 +31,7 @@ export default function MobileNav({ isAuthed }: MobileNavProps) {
     <>
       <button
         type='button'
-        className='inline-flex lg:hidden items-center justify-center rounded-md p-2 text-color hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7d32]'
+        className='inline-flex lg:hidden items-center cursor-pointer justify-center rounded-md p-2 text-color hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2e7d32]'
         aria-label='Öppna meny'
         aria-expanded={menuOpen}
         aria-controls='mobile-navigation'
