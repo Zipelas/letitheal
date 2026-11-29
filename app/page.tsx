@@ -1,4 +1,3 @@
-import Paragraph from '@/components/Paragraph';
 import { getSession } from '@/lib/auth';
 import type { Session } from 'next-auth';
 import Image from 'next/image';
@@ -22,22 +21,22 @@ const page = async () => {
         <h2 className='font-bold text-center text-3xl sm:text-4xl mt-10 mb-6 sm:mt-16 sm:mb-8'>
           Välkommen till Let it Heal!
         </h2>
-        <Paragraph>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Healing är en alternativ behandlingsform som kan hjälpa till att
           balansera och harmonisera energier i kroppen genom att stärka kroppens
           naturliga läkningsprocess. Detta görs med handpåläggning eller på
           distans.
-        </Paragraph>
-        <Paragraph>
+        </p>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Healing används till att minska stress och främja mental, fysisk och
           själsligt välmående. Det handlar om att återställa balans, frigöra
           blockeringar och stärka kroppens egna förmåga till återhämtning. Många
           upplever en djup avslappning och att de får en ökad energi efteråt.
-        </Paragraph>
-        <Paragraph>
+        </p>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Det finns olika healingsmetoder men den som används här på Let it heal
           är Reiki som är en japansk behandlingsmetod.
-        </Paragraph>
+        </p>
         <h3 className='font-bold text-center text-xl sm:text-2xl mt-6 mb-6 sm:mt-10 sm:mb-10'>
           Vad man kan förvänta sig
         </h3>
@@ -64,13 +63,13 @@ const page = async () => {
         <h3 className='font-bold text-center text-xl sm:text-2xl mt-6 mb-6 sm:mt-10 sm:mb-10'>
           Vad är Reiki?
         </h3>
-        <Paragraph>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           För 100 år sedan började reikimetoden att användas i Japan, men nu
           finns Reiki utspritt över hela världen. Många länder har integrerat
           Reiki i inom den konventionella vården och i Sverige är det godkänt
           som friskvård.
-        </Paragraph>
-        <Paragraph>
+        </p>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Reiki är japanska och sammansatt av två ord: rei och ki. Hela ordet
           rei-ki kan t.ex. översättas som ”livsenergi med universellt
           medvetande” eller ”själskraft”. Livsenergin strömmar genom kroppens
@@ -78,11 +77,11 @@ const page = async () => {
           bra, men när flödet avtar, eller rent av blockeras någonstans,
           försvagas kroppens funktioner och blir det långvarigt kan det fysiska
           och psykiska hälsotillståndet påverkas negativt.
-        </Paragraph>
+        </p>
         <h3 className='font-bold text-center text-xl sm:text-2xl mt-6 mb-6 sm:mt-10 sm:mb-10'>
           En gåva
         </h3>
-        <Paragraph>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Ge dig själv eller någon nära en stund av lugn och avslappning i en
           stillsam miljö. Innan behandlingen har vi ett kort samtal där vi går
           igenom hur du mår och vad du önskar att få ut av behandlingen.
@@ -90,7 +89,7 @@ const page = async () => {
           massagebänk. Efter behandlingen så har vi ett ytterligare samtal om
           hur det kändes och om vad som kom upp. Samtidigt får du fylla på med
           vätska vilket är viktigt efteråt.
-        </Paragraph>
+        </p>
         <div className='my-4 px-4 w-[90vw] sm:w-[50vw] mx-auto mb-6 sm:mb-10'>
           <div className='text-base sm:text-lg font-semibold mb-2'>
             Pris: 899:-
@@ -100,8 +99,8 @@ const page = async () => {
               href={session ? '/bookings' : '/login'}
               className={
                 session
-                  ? 'inline-block text-sm sm:text-base bg-[#2e7d32] text-[#f0fff0] px-4 py-2 rounded font-bold hover:bg-[#27642a] transition-colors'
-                  : 'inline-block text-sm sm:text-base bg-gray-300 text-gray-600 px-4 py-2 rounded font-bold cursor-not-allowed'
+                  ? 'inline-block text-sm sm:text-base bg-[#2e7d32] text-[#f0fff0] px-4 py-2 rounded font-bold hover:bg-[#174F2A] transition-colors'
+                  : 'inline-block text-sm sm:text-base bg-gray-300 text-gray-600 border border-[#174F2A] px-4 py-2 rounded font-bold cursor-not-allowed'
               }>
               {' '}
               BOKA{' '}
@@ -120,53 +119,53 @@ const page = async () => {
         <h2 className='font-bold text-center text-3xl sm:text-4xl mt-10 mb-6 sm:mt-16 sm:mb-8'>
           Reiki online
         </h2>
-        <Paragraph>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Reiki energin kan skickas på avstånd och fördelar med Reiki på distans
           är att man inte behöver gå någonstans. Man kan ta emot Reiki precis
           där man befinner sig. Reiki på distans kan vara lika effektivt som att
           få behandlingen på plats.
-        </Paragraph>
+        </p>
         <h3 className='font-bold text-center text-xl sm:text-2xl mt-6 mb-6 sm:mt-10 sm:mb-10'>
           Innan och under healingen
         </h3>
-        <Paragraph>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Behandlingen är ca 45 minuter. Skapa en lugn och trivsam miljö som t
           ex. på soffan eller i sängen. Använd kuddar och filt om så önskas. För
           att skapa en härlig atmosfär så kan du tända ljus, stänga av
           elektroniska enheter, klä dig i mjuka bekväma kläder och/eller använda
           kristaller. När det är dags att ta emot Reiki ligg bekvämt. Blunda och
           ta flera djupa, långsamma andetag för att slappna av.
-        </Paragraph>
-        <Paragraph>
+        </p>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Säg högt eller tyst till dig själv &quot;Jag är redo att ta emot
           Reiki-energier&quot;.
           <br />
           Det är allt du behöver göra!
-        </Paragraph>
-        <Paragraph>
+        </p>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Det är individuellt hur mottagaren upplever Reiki energierna på
           distans. Majoriteten känner sig väldigt avslappnade och en del kan
           till och med känna stickningar eller en pirrande känsla. Vissa kanske
           börjar gråta eller skratta utan att veta varför. Det är känslomässig
           energi som måste släppas för att du ska läka.
-        </Paragraph>
-        <Paragraph>
+        </p>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Efter behandlingen kontaktar jag dig med SMS eller e- mail och
           bekräftar att jag är klar.
-        </Paragraph>
+        </p>
         <h3 className='font-bold text-center text-xl sm:text-2xl mt-6 mb-6 sm:mt-10 sm:mb-10'>
           Efter behandlingen
         </h3>
-        <Paragraph>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Ta en stund att skriva ner alla tankar som dök upp under din tid, ofta
           kommer de mest gyllene idéerna till dig i tysta stunder. Efter din
           session är det alltid bra att dricka ett glas vatten.
-        </Paragraph>
-        <Paragraph>
+        </p>
+        <p className='text-sm sm:text-base text-left text-color m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto'>
           Notera allt som kommer upp under de kommande dagarna. Du kanske tänker
           på en viss situation eller person, något som har stört dig som du är
           redo att ta itu med.
-        </Paragraph>
+        </p>
         <div className='m-4 px-4 w-[90vw] sm:w-[50vw] mx-auto mb-6 sm:mb-10'>
           <div className='text-base sm:text-lg font-semibold mb-2'>
             Pris: 599:-
@@ -176,8 +175,8 @@ const page = async () => {
               href={session ? '/bookings' : '/login'}
               className={
                 session
-                  ? 'inline-block text-sm sm:text-base bg-[#2e7d32] text-[#f0fff0] px-4 py-2 rounded font-bold hover:bg-[#27642a] transition-colors'
-                  : 'inline-block text-sm sm:text-base bg-gray-300 text-gray-600 px-4 py-2 rounded font-bold cursor-not-allowed'
+                  ? 'inline-block text-sm sm:text-base bg-[#2e7d32] text-[#f0fff0] px-4 py-2 rounded font-bold hover:bg-[#174F2A] transition-colors'
+                  : 'inline-block text-sm sm:text-base bg-gray-300 text-gray-600 border border-[#174F2A] px-4 py-2 rounded font-bold cursor-not-allowed'
               }>
               {' '}
               BOKA{' '}
