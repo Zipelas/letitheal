@@ -22,9 +22,21 @@ export default function NavLinks({
   const authButtonClassName = isDesktop
     ? 'text-base px-4 py-2 whitespace-nowrap cursor-pointer'
     : 'w-full text-sm px-4 py-3 whitespace-nowrap cursor-pointer';
-8
+
   return (
     <>
+      {/* {isAuthed && (
+        <li className='flex flex-row items-center whitespace-nowrap justify-between font-bold'>
+          <p>Användarnamn</p>
+          <Image
+            src='/images/logo.png'
+            alt='Profilbild av användaren'
+            width={28}
+            height={28}
+            className='rounded-full'
+          />
+        </li>
+      )} */}
       <li>
         <Link
           href='/#onSite'
