@@ -179,7 +179,7 @@ export default function LoginPage() {
           <button
             type='submit'
             disabled={submitting}
-            className='login-button font-medium disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer'>
+            className='login-button px-4 py-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer'>
             {submitting ? 'Loggar in…' : 'Logga in'}
           </button>
           <button
