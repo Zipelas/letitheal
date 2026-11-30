@@ -274,6 +274,14 @@ export default function LoginPage() {
                   />
                 </div>
               </label>
+              {/* <label>
+                <span className='mb-1'>Välj profilbild</span>
+                <button
+                  type='button'
+                  className='login-button px-4 py-2 ml-4 cursor-pointer'>
+                  Ladda upp
+                </button>
+              </label> */}
               <label className='inline-flex items-center gap-2 cursor-pointer'>
                 <input
                   name='termsAccepted'
@@ -289,8 +297,8 @@ export default function LoginPage() {
               <div className='flex gap-3'>
                 <button
                   type='submit'
-                  className='login-button font-medium cursor-pointer'>
-                  Registrera
+                  className='login-button px-4 py-2 cursor-pointer'>
+                  Skapa konto
                 </button>
                 <button
                   type='button'
