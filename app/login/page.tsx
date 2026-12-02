@@ -1,6 +1,7 @@
 'use client';
 
 import PasswordVisibility from '@/components/PasswordVisibility';
+import ProfileImagePicker from '@/components/ProfileImagePicker';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -51,6 +52,7 @@ const RegisterSchema = z.object({
 });
 
 export default function LoginPage() {
+  const [profileImage, setProfileImage] = useState<File | null>(null);
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -273,15 +275,11 @@ export default function LoginPage() {
                     setShowPassword={setShowRegisterPassword}
                   />
                 </div>
+                <ProfileImagePicker
+                  file={profileImage}
+                  onFileChange={setProfileImage}
+                />
               </label>
-              {/* <label>
-                <span className='mb-1'>Välj profilbild</span>
-                <button
-                  type='button'
-                  className='login-button px-4 py-2 ml-4 cursor-pointer'>
-                  Ladda upp
-                </button>
-              </label> */}
               <label className='inline-flex items-center gap-2 cursor-pointer'>
                 <input
                   name='termsAccepted'
