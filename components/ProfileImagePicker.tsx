@@ -23,7 +23,7 @@ export default function ProfileImagePicker({
   };
 
   return (
-    <label className='flex flex-col mt-2'>
+    <label className='flex flex-col'>
       <span className='mb-1'>Välj profilbild</span>
       <div className='flex flex-col'>
         <input
@@ -42,7 +42,7 @@ export default function ProfileImagePicker({
         </button>
 
         {file && (
-          <div className="flex flex-row justify-between mt-2">
+          <div className="flex flex-row justify-between mt-2 mb-2">
             <span>{file.name}</span>
             <button
               type='button'
