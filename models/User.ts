@@ -17,6 +17,7 @@ export interface UserDoc extends Document {
   passwordHash?: string; // if using credentials; ignore if using OAuth
   createdAt: Date;
   updatedAt: Date;
+  profileImageUrl?: string;
 }
 
 const UserSchema = new Schema<UserDoc>(
@@ -44,8 +45,9 @@ const UserSchema = new Schema<UserDoc>(
     termsAccepted: { type: Boolean, required: true, default: false },
     termsAcceptedAt: { type: Date },
     passwordHash: { type: String },
+    profileImageUrl: { type: String, trim: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Index handled via `unique: true` on the email field; avoid duplicate schema.index
