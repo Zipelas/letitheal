@@ -110,11 +110,15 @@ export default function LoginPage() {
       setError('Du måste godkänna villkoren');
       return;
     }
+
+    if (profileImage) {
+      formData.set('profileImage', profileImage);
+    }
+
     try {
       const res = await fetch('/api/register', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
+        body: formData,
       });
       if (!res.ok) {
         const data = await res.json();
