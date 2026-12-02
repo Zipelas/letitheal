@@ -275,11 +275,11 @@ export default function LoginPage() {
                     setShowPassword={setShowRegisterPassword}
                   />
                 </div>
-                <ProfileImagePicker
-                  file={profileImage}
-                  onFileChange={setProfileImage}
-                />
               </label>
+              <ProfileImagePicker
+                file={profileImage}
+                onFileChange={setProfileImage}
+              />
               <label className='inline-flex items-center gap-2 cursor-pointer'>
                 <input
                   name='termsAccepted'
