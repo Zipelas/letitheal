@@ -8,8 +8,6 @@ export const runtime = 'nodejs';
 // API route runs on Node.js runtime for database access
 
 const RegisterSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Ogiltig e-postadress'),
-  password: z.string().min(8, 'Lösenordet måste vara minst 8 tecken'),
   firstName: z.string().trim().optional(),
   lastName: z.string().trim().optional(),
   street: z.string().trim().optional(),
@@ -48,6 +46,8 @@ const RegisterSchema = z.object({
         }
       }
     }),
+  email: z.string().trim().toLowerCase().email('Ogiltig e-postadress'),
+  password: z.string().min(8, 'Lösenordet måste vara minst 8 tecken'),
   termsAccepted: z.coerce.boolean(),
 });
 
@@ -72,7 +72,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: firstErr }, { status: 400 });
     }
     const {
-      email,
       password,
       firstName,
       lastName,
@@ -80,13 +79,14 @@ export async function POST(req: Request) {
       postalCode,
       city,
       phone,
+      email,
       termsAccepted,
     } = parsed.data;
 
     if (!termsAccepted) {
       return NextResponse.json(
         { error: 'Du måste godkänna villkoren' },
-        { status: 400 }
+        { status: 400 },
       );
     }
     await dbConnect();
@@ -95,14 +95,13 @@ export async function POST(req: Request) {
     if (existing) {
       return NextResponse.json(
         { error: 'E-postadressen är redan registrerad' },
-        { status: 409 }
+        { status: 409 },
       );
     }
 
     const passwordHash = await argon2.hash(password);
 
     const user = await User.create({
-      email,
       firstName,
       lastName,
       address: {
@@ -111,6 +110,7 @@ export async function POST(req: Request) {
         postalCode,
       },
       phone: phone ? normalizePhone(phone) : undefined,
+      email,
       termsAccepted: !!termsAccepted,
       termsAcceptedAt: termsAccepted ? new Date() : undefined,
       role: 'user',
@@ -119,7 +119,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json(
       { id: user._id, email: user.email },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error: unknown) {
     console.error('Register API error:', error);
