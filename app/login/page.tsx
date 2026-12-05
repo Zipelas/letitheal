@@ -2,6 +2,7 @@
 
 import PasswordVisibility from '@/components/PasswordVisibility';
 import ProfileImagePicker from '@/components/ProfileImagePicker';
+import RedStar from '@/components/RedStar';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -202,12 +203,7 @@ export default function LoginPage() {
               Skapa konto
             </h2>
             <h3 className='text-quicksand-sans-serif text-sm sm:text-sm font-semibold mb-3'>
-              Fält markerade med{' '}
-              <span
-                className='text-[#BB1716] text-2xl'
-                aria-hidden='true'>
-                *
-              </span>{' '}
+              Fält markerade med <RedStar />
               är obligatoriska
             </h3>
             <form
@@ -215,12 +211,7 @@ export default function LoginPage() {
               className='flex flex-col gap-3'>
               <label className='flex flex-col'>
                 <span className='mb-1'>
-                  Förnamn{' '}
-                  <span
-                    className='text-[#BB1716] text-2xl'
-                    aria-hidden='true'>
-                    *
-                  </span>{' '}
+                  Förnamn <RedStar />
                 </span>
                 <input
                   name='firstName'
@@ -230,12 +221,8 @@ export default function LoginPage() {
               </label>
               <label className='flex flex-col'>
                 <span className='mb-1'>
-                  Efternamn{' '}
-                  <span
-                    className='text-[#BB1716] text-2xl'
-                    aria-hidden='true'>
-                    *
-                  </span>{' '}
+                  Efternamn
+                  <RedStar />
                 </span>
                 <input
                   name='lastName'
@@ -245,12 +232,8 @@ export default function LoginPage() {
               </label>
               <label className='flex flex-col'>
                 <span className='mb-1'>
-                  Gatuadress{' '}
-                  <span
-                    className='text-[#BB1716] text-2xl'
-                    aria-hidden='true'>
-                    *
-                  </span>{' '}
+                  Gatuadress
+                  <RedStar />
                 </span>
                 <input
                   name='street'
@@ -261,12 +244,8 @@ export default function LoginPage() {
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
                 <label className='flex flex-col'>
                   <span className='mb-1'>
-                    Postnummer{' '}
-                    <span
-                      className='text-[#BB1716] text-2xl'
-                      aria-hidden='true'>
-                      *
-                    </span>{' '}
+                    Postnummer
+                    <RedStar />
                   </span>
                   <input
                     name='postalCode'
@@ -276,12 +255,8 @@ export default function LoginPage() {
                 </label>
                 <label className='flex flex-col'>
                   <span className='mb-1'>
-                    Stad{' '}
-                    <span
-                      className='text-[#BB1716] text-2xl'
-                      aria-hidden='true'>
-                      *
-                    </span>{' '}
+                    Stad
+                    <RedStar />
                   </span>
                   <input
                     name='city'
@@ -301,12 +276,8 @@ export default function LoginPage() {
               </label>
               <label className='flex flex-col'>
                 <span className='mb-1'>
-                  E-post{' '}
-                  <span
-                    className='text-[#BB1716] text-2xl'
-                    aria-hidden='true'>
-                    *
-                  </span>{' '}
+                  E-post
+                  <RedStar />
                 </span>
                 <input
                   name='email'
@@ -318,12 +289,8 @@ export default function LoginPage() {
               </label>
               <label className='flex flex-col'>
                 <span className='mb-1'>
-                  Lösenord{' '}
-                  <span
-                    className='text-[#BB1716] text-2xl'
-                    aria-hidden='true'>
-                    *
-                  </span>{' '}
+                  Lösenord
+                  <RedStar />
                 </span>
                 <div className='relative'>
                   <input
