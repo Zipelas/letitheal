@@ -203,7 +203,9 @@ export default function LoginPage() {
             </h2>
             <h3 className='text-quicksand-sans-serif text-sm sm:text-sm font-semibold mb-3'>
               Fält markerade med{' '}
-              <span className='text-red-500 text-2xl' aria-hidden='true'>
+              <span
+                className='text-[#BB1716] text-2xl'
+                aria-hidden='true'>
                 *
               </span>{' '}
               är obligatoriska
@@ -212,7 +214,14 @@ export default function LoginPage() {
               onSubmit={onRegister}
               className='flex flex-col gap-3'>
               <label className='flex flex-col'>
-                <span className='mb-1'>Förnamn</span>
+                <span className='mb-1'>
+                  Förnamn{' '}
+                  <span
+                    className='text-[#BB1716] text-2xl'
+                    aria-hidden='true'>
+                    *
+                  </span>{' '}
+                </span>
                 <input
                   name='firstName'
                   className='border border-[#2e7d32] rounded-md p-2'
@@ -220,7 +229,14 @@ export default function LoginPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Efternamn</span>
+                <span className='mb-1'>
+                  Efternamn{' '}
+                  <span
+                    className='text-[#BB1716] text-2xl'
+                    aria-hidden='true'>
+                    *
+                  </span>{' '}
+                </span>
                 <input
                   name='lastName'
                   className='border border-[#2e7d32] rounded-md p-2'
@@ -228,7 +244,14 @@ export default function LoginPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Gatuadress</span>
+                <span className='mb-1'>
+                  Gatuadress{' '}
+                  <span
+                    className='text-[#BB1716] text-2xl'
+                    aria-hidden='true'>
+                    *
+                  </span>{' '}
+                </span>
                 <input
                   name='street'
                   className='border border-[#2e7d32] rounded-md p-2'
@@ -237,7 +260,14 @@ export default function LoginPage() {
               </label>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
                 <label className='flex flex-col'>
-                  <span className='mb-1'>Postnummer</span>
+                  <span className='mb-1'>
+                    Postnummer{' '}
+                    <span
+                      className='text-[#BB1716] text-2xl'
+                      aria-hidden='true'>
+                      *
+                    </span>{' '}
+                  </span>
                   <input
                     name='postalCode'
                     className='border border-[#2e7d32] rounded-md p-2'
@@ -245,7 +275,14 @@ export default function LoginPage() {
                   />
                 </label>
                 <label className='flex flex-col'>
-                  <span className='mb-1'>Stad</span>
+                  <span className='mb-1'>
+                    Stad{' '}
+                    <span
+                      className='text-[#BB1716] text-2xl'
+                      aria-hidden='true'>
+                      *
+                    </span>{' '}
+                  </span>
                   <input
                     name='city'
                     className='border border-[#2e7d32] rounded-md p-2'
@@ -263,7 +300,14 @@ export default function LoginPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>E-post</span>
+                <span className='mb-1'>
+                  E-post{' '}
+                  <span
+                    className='text-[#BB1716] text-2xl'
+                    aria-hidden='true'>
+                    *
+                  </span>{' '}
+                </span>
                 <input
                   name='email'
                   type='email'
@@ -273,7 +317,14 @@ export default function LoginPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Lösenord</span>
+                <span className='mb-1'>
+                  Lösenord{' '}
+                  <span
+                    className='text-[#BB1716] text-2xl'
+                    aria-hidden='true'>
+                    *
+                  </span>{' '}
+                </span>
                 <div className='relative'>
                   <input
                     name='password'
@@ -298,7 +349,14 @@ export default function LoginPage() {
                   type='checkbox'
                   className='accent-[#2e7d32]'
                 />
-                <span>Jag godkänner villkoren</span>
+                <span>
+                  Jag godkänner villkoren{' '}
+                  <span
+                    className='text-[#BB1716] text-2xl'
+                    aria-hidden='true'>
+                    *
+                  </span>{' '}
+                </span>
               </label>
               <p className='text-sm text-gray-600 -mt-1'>
                 Jag godkänner villkoren och samtycker till att mina
