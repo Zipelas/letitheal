@@ -9,7 +9,8 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-quicksand-sans-serif), var(--font-inter-sans-serif),
+  font-family:
+    var(--font-quicksand-sans-serif), var(--font-inter-sans-serif),
     var(--font-tangerine-calligraphy), Arial;
 }
 

@@ -39,13 +39,13 @@ POST http://localhost:3000/api/users
 Content-Type: application/json
 
 {
-	"firstName": "Andreas",
-	"lastName": "Fagerlund",
-	"address": { "street": "Kalendervägen 1007D", "city": "Göteborg", "postalCode": "41508" },
-	"phone": "031 12 34 56",
-	"email": "mcshaffa@gmail.com",
-	"role": "admin",
-	"password": "Shaffa1234",	
+	"firstName": "Test",
+	"lastName": "User",
+	"address": { "street": "Test Street 1", "city": "Example City", "postalCode": "00000" },
+	"phone": "0700000000",
+	"email": "test@example.invalid",
+	"role": "user",
+	"password": "FakeTestPassword123!",
 	"termsAccepted": true
 }
 
@@ -57,21 +57,21 @@ PUT http://localhost:3000/api/users?id=694a742b240e54aeb90ecf38
 Content-Type: application/json
 
 {
-	"firstName": "Andreas",
-	"lastName": "Fagerlund",
-	"address": { "street": "Kalendervägen 107D", "city": "Göteborg", "postalCode": "41511" },
-	"phone": "031123456",
-	"email": "mcshaffa@gmail.com",
+	"firstName": "Test",
+	"lastName": "User",
+	"address": { "street": "Test Street 1", "city": "Example City", "postalCode": "00000" },
+	"phone": "0700000000",
+	"email": "test@example.invalid",
 	"role": "admin"
 }
 # Optional password reset example:
 # PUT http://localhost:3000/api/users?id=693ad402685ceb7d3addc085
 # {
-#   "password": "NewStrongPass123"
+#   "password": "FakeTestPassword123!"
 # }
 
 ### Users API - DELETE
-DELETE http://localhost:3000/api/users?id=6957e990b64ae7dcda070be9
+DELETE http://localhost:3000/api/users?id=6b13dd6e66a68d5b0f97e493
 
 ### Bookings API - CREATE
 POST http://localhost:3000/api/bookings
@@ -79,11 +79,11 @@ Content-Type: application/json
 
 {
 	"heal": "693869152bb3191e14103e29",
-	"firstName": "Andreas",
-	"lastName": "Fagerlund",
-	"address": { "street": "Kalendervägen 107D", "city": "Göteborg", "postalCode": "412 52" },
-	"phone": "031-12 34 56",
-	"email": "hello@letitheal.se",
+	"firstName": "Test",
+	"lastName": "User",
+	"address": { "street": "Test Street 1", "city": "Example City", "postalCode": "00000" },
+	"phone": "0700000000",
+	"email": "test@example.invalid",
 	"scheduledAt": "2025-12-20T10:00:00.000Z",
 	"mode": "online",
 	"termsAccepted": true
@@ -97,11 +97,11 @@ PUT http://localhost:3000/api/bookings?id=69428ebc660ee9388e5f314e
 Content-Type: application/json
 
 {
-	"firstName": "Shaffa",
-	"lastName": "Karalla",
-	"address": { "street": "Fritzbergsvägen 1", "city": "Vallentuna", "postalCode": "131 23" },
-	"phone": "031-78 90 12",
-	"email": "katarina.borgman@gmail.com",
+	"firstName": "Test",
+	"lastName": "User",
+	"address": { "street": "Test Street 1", "city": "Example City", "postalCode": "00000" },
+	"phone": "0700000000",
+	"email": "test@example.invalid",
 	"mode": "online",
 	"scheduledAt": "2025-12-21T11:00:00.000Z",
 	"status": "confirmed"

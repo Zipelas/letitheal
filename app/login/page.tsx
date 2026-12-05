@@ -86,7 +86,7 @@ export default function LoginPage() {
       const url = (res && 'url' in res && res.url) || '/';
       router.replace(url);
       router.refresh();
-    } catch (e) {
+    } catch {
       setError('Kunde inte logga in just nu. Försök igen.');
     } finally {
       setSubmitting(false);
@@ -127,6 +127,7 @@ export default function LoginPage() {
       }
       setError(null);
       setShowRegister(false);
+      setProfileImage(null);
     } catch (error) {
       if (process.env.NODE_ENV !== 'production') {
         console.error('Registrering misslyckades:', error);
@@ -200,6 +201,13 @@ export default function LoginPage() {
             <h2 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-3'>
               Skapa konto
             </h2>
+            <h3 className='text-quicksand-sans-serif text-sm sm:text-sm font-semibold mb-3'>
+              Fält markerade med{' '}
+              <span className='text-red-500 text-2xl' aria-hidden='true'>
+                *
+              </span>{' '}
+              är obligatoriska
+            </h3>
             <form
               onSubmit={onRegister}
               className='flex flex-col gap-3'>
