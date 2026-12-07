@@ -153,7 +153,8 @@ export default function LoginPage() {
               />
             </div>
           </label>
-          {loginError && <p className='text-[#BB1716]'>{loginError}</p>}
+          {loginError && <p className='text-[#BB1716] text-sm mt-1'
+                  role='alert'>{loginError}</p>}
           <button
             type='submit'
             disabled={submitting}
