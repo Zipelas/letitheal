@@ -3,6 +3,7 @@
 import PasswordVisibility from '@/components/PasswordVisibility';
 import ProfileImagePicker from '@/components/ProfileImagePicker';
 import RedStar from '@/components/RedStar';
+import loginSchema from '@/lib/schemas/loginSchema';
 import registerSchema from '@/lib/schemas/registerSchema';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -18,8 +19,17 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const parsed = loginSchema.safeParse({ email, password });
+    if (!parsed.success) {
+      const firstErr =
+        parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';
+      setError(firstErr);
+      return;
+    }
+
     if (submitting) return;
     setError(null);
     setSubmitting(true);
@@ -59,7 +69,8 @@ export default function LoginPage() {
     const payload = Object.fromEntries(formData.entries());
     const parsed = registerSchema.safeParse(payload);
     if (!parsed.success) {
-      const firstErr = parsed.error.errors[0]?.message || 'Ogiltig data';
+      const firstErr =
+        parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';
       setError(firstErr);
       return;
     }
@@ -114,6 +125,7 @@ export default function LoginPage() {
           <label className='flex flex-col'>
             <span className='mb-1'>E-post</span>
             <input
+              name='email'
               type='email'
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -126,6 +138,7 @@ export default function LoginPage() {
             <span className='mb-1'>Lösenord</span>
             <div className='relative'>
               <input
+                name='password'
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
