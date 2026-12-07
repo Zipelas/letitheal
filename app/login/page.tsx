@@ -3,54 +3,10 @@
 import PasswordVisibility from '@/components/PasswordVisibility';
 import ProfileImagePicker from '@/components/ProfileImagePicker';
 import RedStar from '@/components/RedStar';
+import registerSchema from '@/lib/schemas/registerSchema';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { z } from 'zod';
-
-const RegisterSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Ogiltig e-postadress'),
-  password: z.string().min(8, 'Lösenordet måste vara minst 8 tecken'),
-  firstName: z.string().trim().optional(),
-  lastName: z.string().trim().optional(),
-  street: z.string().trim().optional(),
-  postalCode: z.string().trim().optional(),
-  city: z.string().trim().optional(),
-  phone: z
-    .string()
-    .trim()
-    .optional()
-    .superRefine((val, ctx) => {
-      if (val && val.length > 0) {
-        const digits = val.replace(/\D/g, '');
-        if (digits.length < 7) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Telefonnumret måste innehålla minst 7 siffror',
-          });
-        }
-        if (digits.length > 12) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Telefonnumret får innehålla högst 12 siffror',
-          });
-        }
-        if (!/^\+?[\d\s\-()]+$/.test(val)) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Ogiltigt telefonnummerformat',
-          });
-        }
-        if (val.includes('+') && !val.startsWith('+')) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Plustecken får bara stå först i numret',
-          });
-        }
-      }
-    }),
-  termsAccepted: z.coerce.boolean(),
-});
 
 export default function LoginPage() {
   const [profileImage, setProfileImage] = useState<File | null>(null);
@@ -101,7 +57,7 @@ export default function LoginPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
-    const parsed = RegisterSchema.safeParse(payload);
+    const parsed = registerSchema.safeParse(payload);
     if (!parsed.success) {
       const firstErr = parsed.error.errors[0]?.message || 'Ogiltig data';
       setError(firstErr);
@@ -329,6 +285,13 @@ export default function LoginPage() {
                 Jag godkänner villkoren och samtycker till att mina
                 personuppgifter lagras i en databas och behandlas enligt GDPR.
               </p>
+              {/* {registerError && (
+                <p
+                  className='text-[#BB1716] text-sm mt-1'
+                  role='alert'>
+                  {registerError}
+                </p>
+              )} */}
               <div className='flex gap-3'>
                 <button
                   type='submit'
