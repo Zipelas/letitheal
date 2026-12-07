@@ -16,7 +16,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [registerError, setRegisterError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -26,15 +27,15 @@ export default function LoginPage() {
     if (!parsed.success) {
       const firstErr =
         parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';
-      setError(firstErr);
+      setLoginError(firstErr);
       return;
     }
 
     if (submitting) return;
-    setError(null);
+    setLoginError(null);
     setSubmitting(true);
     if (!email.includes('@')) {
-      setError('E-post måste innehålla @');
+      setLoginError('E-post måste innehålla @');
       setSubmitting(false);
       return;
     }
@@ -46,15 +47,15 @@ export default function LoginPage() {
         callbackUrl: '/',
       })) as { error?: string; url?: string } | null;
       if (!res || res.error) {
-        setError('Felaktig e-post eller lösenord.');
+        setLoginError('Felaktig e-post eller lösenord.');
         return;
       }
-      setError(null);
+      setLoginError(null);
       const url = (res && 'url' in res && res.url) || '/';
       router.replace(url);
       router.refresh();
     } catch {
-      setError('Kunde inte logga in just nu. Försök igen.');
+      setLoginError('Kunde inte logga in just nu. Försök igen.');
     } finally {
       setSubmitting(false);
     }
@@ -71,11 +72,11 @@ export default function LoginPage() {
     if (!parsed.success) {
       const firstErr =
         parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';
-      setError(firstErr);
+      setRegisterError(firstErr);
       return;
     }
     if (!parsed.data.termsAccepted) {
-      setError('Du måste godkänna villkoren');
+      setRegisterError('Du måste godkänna villkoren');
       return;
     }
 
@@ -90,17 +91,17 @@ export default function LoginPage() {
       });
       if (!res.ok) {
         const data = await res.json();
-        setError(data.error || 'Registreringen misslyckades');
+        setRegisterError(data.error || 'Registreringen misslyckades');
         return;
       }
-      setError(null);
+      setRegisterError(null);
       setShowRegister(false);
       setProfileImage(null);
     } catch (error) {
       if (process.env.NODE_ENV !== 'production') {
         console.error('Registrering misslyckades:', error);
       }
-      setError('Något gick fel. Försök igen.');
+      setRegisterError('Något gick fel. Försök igen.');
     }
   };
 
@@ -152,7 +153,7 @@ export default function LoginPage() {
               />
             </div>
           </label>
-          {error && <p className='text-red-600'>{error}</p>}
+          {loginError && <p className='text-[#BB1716]'>{loginError}</p>}
           <button
             type='submit'
             disabled={submitting}
@@ -175,6 +176,7 @@ export default function LoginPage() {
               Fält markerade med <RedStar />
               är obligatoriska
             </h3>
+            {registerError && <p className='text-[#BB1716]'>{registerError}</p>}
             <form
               onSubmit={onRegister}
               className='flex flex-col gap-3'>
@@ -298,13 +300,13 @@ export default function LoginPage() {
                 Jag godkänner villkoren och samtycker till att mina
                 personuppgifter lagras i en databas och behandlas enligt GDPR.
               </p>
-              {/* {registerError && (
+              {registerError && (
                 <p
                   className='text-[#BB1716] text-sm mt-1'
                   role='alert'>
                   {registerError}
                 </p>
-              )} */}
+              )}
               <div className='flex gap-3'>
                 <button
                   type='submit'
