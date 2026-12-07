@@ -177,7 +177,6 @@ export default function LoginPage() {
               Fält markerade med <RedStar />
               är obligatoriska
             </h3>
-            {registerError && <p className='text-[#BB1716]'>{registerError}</p>}
             <form
               onSubmit={onRegister}
               className='flex flex-col gap-3'>
