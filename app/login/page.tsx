@@ -68,7 +68,10 @@ export default function LoginPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
-    const parsed = registerSchema.safeParse(payload);
+    const parsed = registerSchema.safeParse({
+      ...payload,
+      termsAccepted: formData.has('termsAccepted'),
+    });
     if (!parsed.success) {
       const firstErr =
         parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';
@@ -178,6 +181,7 @@ export default function LoginPage() {
               är obligatoriska
             </h3>
             <form
+              noValidate
               onSubmit={onRegister}
               className='flex flex-col gap-3'>
               <label className='flex flex-col'>
@@ -186,6 +190,7 @@ export default function LoginPage() {
                 </span>
                 <input
                   name='firstName'
+                  required
                   className='border border-[#2e7d32] rounded-md p-2'
                   placeholder='Peter'
                 />
@@ -197,6 +202,7 @@ export default function LoginPage() {
                 </span>
                 <input
                   name='lastName'
+                  required
                   className='border border-[#2e7d32] rounded-md p-2'
                   placeholder='Andersson'
                 />
@@ -208,6 +214,7 @@ export default function LoginPage() {
                 </span>
                 <input
                   name='street'
+                  required
                   className='border border-[#2e7d32] rounded-md p-2'
                   placeholder='Vasagatan 7'
                 />
@@ -220,6 +227,7 @@ export default function LoginPage() {
                   </span>
                   <input
                     name='postalCode'
+                    required
                     className='border border-[#2e7d32] rounded-md p-2'
                     placeholder='13198'
                   />
@@ -231,6 +239,7 @@ export default function LoginPage() {
                   </span>
                   <input
                     name='city'
+                    required
                     className='border border-[#2e7d32] rounded-md p-2'
                     placeholder='Stockholm'
                   />
@@ -285,6 +294,7 @@ export default function LoginPage() {
                 <input
                   name='termsAccepted'
                   type='checkbox'
+                  required
                   className='accent-[#2e7d32]'
                 />
                 <span>
