@@ -1,13 +1,36 @@
-import { z } from 'zod'; 
+import { z } from 'zod';
 
 const registerSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Ogiltig e-postadress'),
-  password: z.string().min(8, 'Lösenordet måste vara minst 8 tecken'),
-  firstName: z.string().trim().optional(),
-  lastName: z.string().trim().optional(),
-  street: z.string().trim().optional(),
-  postalCode: z.string().trim().optional(),
-  city: z.string().trim().optional(),
+  email: z
+    .string({ required_error: 'E-postadress är obligatorisk' })
+    .trim()
+    .min(1, 'E-postadress är obligatorisk')
+    .toLowerCase()
+    .email('Ogiltig e-postadress'),
+  password: z
+    .string({ required_error: 'Lösenord är obligatorisk' })
+    .min(1, 'Lösenord är obligatorisk')
+    .min(8, 'Lösenordet måste vara minst 8 tecken'),
+  firstName: z
+    .string({ required_error: 'Förnamn är obligatorisk' })
+    .trim()
+    .min(1, 'Förnamn är obligatorisk'),
+  lastName: z
+    .string({ required_error: 'Efternamn är obligatorisk' })
+    .trim()
+    .min(1, 'Efternamn är obligatorisk'),
+  street: z
+    .string({ required_error: 'Gatuadress är obligatorisk' })
+    .trim()
+    .min(1, 'Gatuadress är obligatorisk'),
+  postalCode: z
+    .string({ required_error: 'Postnummer är obligatorisk' })
+    .trim()
+    .min(1, 'Postnummer är obligatorisk'),
+  city: z
+    .string({ required_error: 'Stad är obligatorisk' })
+    .trim()
+    .min(1, 'Stad är obligatorisk'),
   phone: z
     .string()
     .trim()
@@ -41,7 +64,7 @@ const registerSchema = z.object({
         }
       }
     }),
-  termsAccepted: z.coerce.boolean(),
+  termsAccepted: z.boolean(),
 });
 
 export default registerSchema;
