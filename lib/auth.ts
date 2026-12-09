@@ -21,10 +21,40 @@ export const authOptions: NextAuthOptions = {
         if (!user || !user.passwordHash) return null;
         const ok = await argon2.verify(user.passwordHash, credentials.password);
         if (!ok) return null;
-        return { id: String(user._id), name: user.name, email: user.email };
+        return {
+          id: String(user._id),
+          name:
+            [user.firstName, user.lastName].filter(Boolean).join(' ') || null,
+          firstName: user.firstName ?? null,
+          lastName: user.lastName ?? null,
+          email: user.email,
+          profileImageUrl: user.profileImageUrl ?? null,
+        };
       },
     }),
   ],
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.profileImageUrl = user.profileImageUrl ?? null;
+        token.name = user.name ?? null;
+        token.firstName = user.firstName ?? null;
+        token.lastName = user.lastName ?? null;
+      }
+
+      return token;
+    },
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.profileImageUrl = token.profileImageUrl ?? null;
+        session.user.name = token.name ?? null;
+        session.user.firstName = token.firstName ?? null;
+        session.user.lastName = token.lastName ?? null;
+      }
+
+      return session;
+    },
+  },
   pages: {
     signIn: '/login',
   },

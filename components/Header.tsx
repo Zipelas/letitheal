@@ -14,8 +14,16 @@ const Header = async () => {
   return (
     <header className='site-header flex flex-row items-center justify-between px-4 shadow-sm'>
       <Logo />
-      <DesktopNav isAuthed={!!session} />
-      <MobileNav isAuthed={!!session} />
+      <DesktopNav
+        isAuthed={!!session}
+        profileImageUrl={session?.user?.profileImageUrl ?? null}
+        userName={session?.user?.firstName ?? null}
+      />
+      <MobileNav
+        isAuthed={!!session}
+        profileImageUrl={session?.user?.profileImageUrl ?? null}
+        userName={session?.user?.firstName ?? null}
+      />
     </header>
   );
 };
