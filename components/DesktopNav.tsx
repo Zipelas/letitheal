@@ -3,11 +3,13 @@ import NavLinks from './NavLinks';
 type DesktopNavProps = {
   isAuthed: boolean;
   profileImageUrl: string | null;
+  userName: string | null;
 };
 
 export default function DesktopNav({
   isAuthed,
   profileImageUrl,
+  userName,
 }: DesktopNavProps) {
   return (
     <nav
@@ -17,6 +19,7 @@ export default function DesktopNav({
         <NavLinks
           isAuthed={isAuthed}
           profileImageUrl={profileImageUrl}
+          userName={userName}
           layout='desktop'
         />
       </ul>
