@@ -7,6 +7,7 @@ import AuthButton from './AuthButton';
 type NavLinksProps = {
   isAuthed: boolean;
   profileImageUrl: string | null;
+  userName: string | null;
   layout: 'desktop' | 'mobile';
   onLinkClick?: () => void;
 };
@@ -14,6 +15,7 @@ type NavLinksProps = {
 export default function NavLinks({
   isAuthed,
   profileImageUrl,
+  userName,
   layout,
   onLinkClick,
 }: NavLinksProps) {
@@ -28,15 +30,24 @@ export default function NavLinks({
 
   return (
     <>
-      {isAuthed && profileImageUrl && (
-        <li className='flex items-center'>
-          <Image
-            src={profileImageUrl}
-            alt='Profilbild'
-            width={40}
-            height={40}
-            className='h-10 w-10 rounded-full border-2 border-[#174F2A] object-cover'
-          />
+      {isAuthed && (profileImageUrl || userName) && (
+        <li
+          className={
+            isDesktop
+              ? 'flex items-center gap-2'
+              : 'flex w-full items-center justify-between'
+          }>
+          {userName && <span className='font-bold'>{userName}</span>}
+          {profileImageUrl && (
+            <Image
+              src={profileImageUrl}
+              alt='Användarens profilbild'
+              aria-hidden='true'
+              width={40}
+              height={40}
+              className='h-10 w-10 rounded-full border-2 border-[#174F2A] object-cover'
+            />
+          )}
         </li>
       )}
       <li>
