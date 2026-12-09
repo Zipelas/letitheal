@@ -6,11 +6,13 @@ import NavLinks from './NavLinks';
 type MobileNavProps = {
   isAuthed: boolean;
   profileImageUrl: string | null;
+  userName: string | null;
 };
 
 export default function MobileNav({
   isAuthed,
   profileImageUrl,
+  userName,
 }: MobileNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -73,6 +75,7 @@ export default function MobileNav({
           <NavLinks
             isAuthed={isAuthed}
             profileImageUrl={profileImageUrl}
+            userName={userName}
             layout='mobile'
             onLinkClick={closeMenu}
           />
