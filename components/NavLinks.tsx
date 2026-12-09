@@ -1,16 +1,19 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import AuthButton from './AuthButton';
 
 type NavLinksProps = {
   isAuthed: boolean;
+  profileImageUrl: string | null;
   layout: 'desktop' | 'mobile';
   onLinkClick?: () => void;
 };
 
 export default function NavLinks({
   isAuthed,
+  profileImageUrl,
   layout,
   onLinkClick,
 }: NavLinksProps) {
@@ -25,18 +28,17 @@ export default function NavLinks({
 
   return (
     <>
-      {/* {isAuthed && (
-        <li className='flex flex-row items-center whitespace-nowrap justify-between font-bold'>
-          <p>Användarnamn</p>
+      {isAuthed && profileImageUrl && (
+        <li className='flex items-center'>
           <Image
-            src='/images/logo.png'
-            alt='Profilbild av användaren'
-            width={28}
-            height={28}
-            className='rounded-full'
+            src={profileImageUrl}
+            alt='Profilbild'
+            width={40}
+            height={40}
+            className='h-10 w-10 rounded-full border-2 border-[#174F2A] object-cover'
           />
         </li>
-      )} */}
+      )}
       <li>
         <Link
           href='/#onSite'
