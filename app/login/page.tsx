@@ -156,8 +156,13 @@ export default function LoginPage() {
               />
             </div>
           </label>
-          {loginError && <p className='text-[#BB1716] text-sm mt-1'
-                  role='alert'>{loginError}</p>}
+          {loginError && (
+            <p
+              className='text-[#BB1716] text-sm mt-1'
+              role='alert'>
+              {loginError}
+            </p>
+          )}
           <button
             type='submit'
             disabled={submitting}
@@ -295,7 +300,7 @@ export default function LoginPage() {
                   name='termsAccepted'
                   type='checkbox'
                   required
-                  className='accent-[#2e7d32]'
+                  className='accent-[#2e7d32] cursor-pointer'
                 />
                 <span>
                   Jag godkänner villkoren{' '}
