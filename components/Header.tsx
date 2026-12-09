@@ -17,10 +17,12 @@ const Header = async () => {
       <DesktopNav
         isAuthed={!!session}
         profileImageUrl={session?.user?.profileImageUrl ?? null}
+        userName={session?.user?.firstName ?? null}
       />
       <MobileNav
         isAuthed={!!session}
         profileImageUrl={session?.user?.profileImageUrl ?? null}
+        userName={session?.user?.firstName ?? null}
       />
     </header>
   );
