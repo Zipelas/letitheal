@@ -5,9 +5,13 @@ import NavLinks from './NavLinks';
 
 type MobileNavProps = {
   isAuthed: boolean;
+  profileImageUrl: string | null;
 };
 
-export default function MobileNav({ isAuthed }: MobileNavProps) {
+export default function MobileNav({
+  isAuthed,
+  profileImageUrl,
+}: MobileNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -68,6 +72,7 @@ export default function MobileNav({ isAuthed }: MobileNavProps) {
         <ul className='flex flex-col gap-1 p-4'>
           <NavLinks
             isAuthed={isAuthed}
+            profileImageUrl={profileImageUrl}
             layout='mobile'
             onLinkClick={closeMenu}
           />
