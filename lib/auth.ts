@@ -23,7 +23,10 @@ export const authOptions: NextAuthOptions = {
         if (!ok) return null;
         return {
           id: String(user._id),
-          name: user.name,
+          name:
+            [user.firstName, user.lastName].filter(Boolean).join(' ') || null,
+          firstName: user.firstName ?? null,
+          lastName: user.lastName ?? null,
           email: user.email,
           profileImageUrl: user.profileImageUrl ?? null,
         };
@@ -34,6 +37,9 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.profileImageUrl = user.profileImageUrl ?? null;
+        token.name = user.name ?? null;
+        token.firstName = user.firstName ?? null;
+        token.lastName = user.lastName ?? null;
       }
 
       return token;
@@ -41,6 +47,9 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (session.user) {
         session.user.profileImageUrl = token.profileImageUrl ?? null;
+        session.user.name = token.name ?? null;
+        session.user.firstName = token.firstName ?? null;
+        session.user.lastName = token.lastName ?? null;
       }
 
       return session;
