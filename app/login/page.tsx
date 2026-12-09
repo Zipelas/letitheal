@@ -2,54 +2,12 @@
 
 import PasswordVisibility from '@/components/PasswordVisibility';
 import ProfileImagePicker from '@/components/ProfileImagePicker';
+import RedStar from '@/components/RedStar';
+import loginSchema from '@/lib/schemas/loginSchema';
+import registerSchema from '@/lib/schemas/registerSchema';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { z } from 'zod';
-
-const RegisterSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Ogiltig e-postadress'),
-  password: z.string().min(8, 'Lösenordet måste vara minst 8 tecken'),
-  firstName: z.string().trim().optional(),
-  lastName: z.string().trim().optional(),
-  street: z.string().trim().optional(),
-  postalCode: z.string().trim().optional(),
-  city: z.string().trim().optional(),
-  phone: z
-    .string()
-    .trim()
-    .optional()
-    .superRefine((val, ctx) => {
-      if (val && val.length > 0) {
-        const digits = val.replace(/\D/g, '');
-        if (digits.length < 7) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Telefonnumret måste innehålla minst 7 siffror',
-          });
-        }
-        if (digits.length > 12) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Telefonnumret får innehålla högst 12 siffror',
-          });
-        }
-        if (!/^\+?[\d\s\-()]+$/.test(val)) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Ogiltigt telefonnummerformat',
-          });
-        }
-        if (val.includes('+') && !val.startsWith('+')) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'Plustecken får bara stå först i numret',
-          });
-        }
-      }
-    }),
-  termsAccepted: z.coerce.boolean(),
-});
 
 export default function LoginPage() {
   const [profileImage, setProfileImage] = useState<File | null>(null);
@@ -58,16 +16,26 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [registerError, setRegisterError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const parsed = loginSchema.safeParse({ email, password });
+    if (!parsed.success) {
+      const firstErr =
+        parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';
+      setLoginError(firstErr);
+      return;
+    }
+
     if (submitting) return;
-    setError(null);
+    setLoginError(null);
     setSubmitting(true);
     if (!email.includes('@')) {
-      setError('E-post måste innehålla @');
+      setLoginError('E-post måste innehålla @');
       setSubmitting(false);
       return;
     }
@@ -79,15 +47,15 @@ export default function LoginPage() {
         callbackUrl: '/',
       })) as { error?: string; url?: string } | null;
       if (!res || res.error) {
-        setError('Felaktig e-post eller lösenord.');
+        setLoginError('Felaktig e-post eller lösenord.');
         return;
       }
-      setError(null);
+      setLoginError(null);
       const url = (res && 'url' in res && res.url) || '/';
       router.replace(url);
       router.refresh();
-    } catch (e) {
-      setError('Kunde inte logga in just nu. Försök igen.');
+    } catch {
+      setLoginError('Kunde inte logga in just nu. Försök igen.');
     } finally {
       setSubmitting(false);
     }
@@ -100,34 +68,43 @@ export default function LoginPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
-    const parsed = RegisterSchema.safeParse(payload);
+    const parsed = registerSchema.safeParse({
+      ...payload,
+      termsAccepted: formData.has('termsAccepted'),
+    });
     if (!parsed.success) {
-      const firstErr = parsed.error.errors[0]?.message || 'Ogiltig data';
-      setError(firstErr);
+      const firstErr =
+        parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';
+      setRegisterError(firstErr);
       return;
     }
     if (!parsed.data.termsAccepted) {
-      setError('Du måste godkänna villkoren');
+      setRegisterError('Du måste godkänna villkoren');
       return;
     }
+
+    if (profileImage) {
+      formData.set('profileImage', profileImage);
+    }
+
     try {
       const res = await fetch('/api/register', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
+        body: formData,
       });
       if (!res.ok) {
         const data = await res.json();
-        setError(data.error || 'Registreringen misslyckades');
+        setRegisterError(data.error || 'Registreringen misslyckades');
         return;
       }
-      setError(null);
+      setRegisterError(null);
       setShowRegister(false);
+      setProfileImage(null);
     } catch (error) {
       if (process.env.NODE_ENV !== 'production') {
         console.error('Registrering misslyckades:', error);
       }
-      setError('Något gick fel. Försök igen.');
+      setRegisterError('Något gick fel. Försök igen.');
     }
   };
 
@@ -152,6 +129,7 @@ export default function LoginPage() {
           <label className='flex flex-col'>
             <span className='mb-1'>E-post</span>
             <input
+              name='email'
               type='email'
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -164,6 +142,7 @@ export default function LoginPage() {
             <span className='mb-1'>Lösenord</span>
             <div className='relative'>
               <input
+                name='password'
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -177,7 +156,13 @@ export default function LoginPage() {
               />
             </div>
           </label>
-          {error && <p className='text-red-600'>{error}</p>}
+          {loginError && (
+            <p
+              className='text-[#BB1716] text-sm mt-1'
+              role='alert'>
+              {loginError}
+            </p>
+          )}
           <button
             type='submit'
             disabled={submitting}
@@ -196,46 +181,70 @@ export default function LoginPage() {
             <h2 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-3'>
               Skapa konto
             </h2>
+            <h3 className='text-quicksand-sans-serif text-sm sm:text-sm font-semibold mb-3'>
+              Fält markerade med <RedStar />
+              är obligatoriska
+            </h3>
             <form
+              noValidate
               onSubmit={onRegister}
               className='flex flex-col gap-3'>
               <label className='flex flex-col'>
-                <span className='mb-1'>Förnamn</span>
+                <span className='mb-1'>
+                  Förnamn <RedStar />
+                </span>
                 <input
                   name='firstName'
+                  required
                   className='border border-[#2e7d32] rounded-md p-2'
                   placeholder='Peter'
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Efternamn</span>
+                <span className='mb-1'>
+                  Efternamn
+                  <RedStar />
+                </span>
                 <input
                   name='lastName'
+                  required
                   className='border border-[#2e7d32] rounded-md p-2'
                   placeholder='Andersson'
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Gatuadress</span>
+                <span className='mb-1'>
+                  Gatuadress
+                  <RedStar />
+                </span>
                 <input
                   name='street'
+                  required
                   className='border border-[#2e7d32] rounded-md p-2'
                   placeholder='Vasagatan 7'
                 />
               </label>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
                 <label className='flex flex-col'>
-                  <span className='mb-1'>Postnummer</span>
+                  <span className='mb-1'>
+                    Postnummer
+                    <RedStar />
+                  </span>
                   <input
                     name='postalCode'
+                    required
                     className='border border-[#2e7d32] rounded-md p-2'
                     placeholder='13198'
                   />
                 </label>
                 <label className='flex flex-col'>
-                  <span className='mb-1'>Stad</span>
+                  <span className='mb-1'>
+                    Stad
+                    <RedStar />
+                  </span>
                   <input
                     name='city'
+                    required
                     className='border border-[#2e7d32] rounded-md p-2'
                     placeholder='Stockholm'
                   />
@@ -251,7 +260,10 @@ export default function LoginPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>E-post</span>
+                <span className='mb-1'>
+                  E-post
+                  <RedStar />
+                </span>
                 <input
                   name='email'
                   type='email'
@@ -261,7 +273,10 @@ export default function LoginPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Lösenord</span>
+                <span className='mb-1'>
+                  Lösenord
+                  <RedStar />
+                </span>
                 <div className='relative'>
                   <input
                     name='password'
@@ -284,14 +299,29 @@ export default function LoginPage() {
                 <input
                   name='termsAccepted'
                   type='checkbox'
-                  className='accent-[#2e7d32]'
+                  required
+                  className='accent-[#2e7d32] cursor-pointer'
                 />
-                <span>Jag godkänner villkoren</span>
+                <span>
+                  Jag godkänner villkoren{' '}
+                  <span
+                    className='text-[#BB1716] text-2xl'
+                    aria-hidden='true'>
+                    *
+                  </span>{' '}
+                </span>
               </label>
               <p className='text-sm text-gray-600 -mt-1'>
                 Jag godkänner villkoren och samtycker till att mina
                 personuppgifter lagras i en databas och behandlas enligt GDPR.
               </p>
+              {registerError && (
+                <p
+                  className='text-[#BB1716] text-sm mt-1'
+                  role='alert'>
+                  {registerError}
+                </p>
+              )}
               <div className='flex gap-3'>
                 <button
                   type='submit'

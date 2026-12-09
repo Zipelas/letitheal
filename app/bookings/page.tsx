@@ -1,5 +1,6 @@
 'use client';
 
+import RedStar from '@/components/RedStar';
 import DatePicker from '@/components/DatePicker';
 import TimePicker from '@/components/TimePicker';
 import { useSession } from 'next-auth/react';
@@ -174,6 +175,11 @@ export default function BookingsPage() {
         <h1 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-4'>
           Boka tid
         </h1>
+        <h3 className='text-quicksand-sans-serif text-sm sm:text-sm font-semibold mb-3'>
+          Fält markerade med
+          <RedStar />
+          är obligatoriska
+        </h3>
         {!isAuthed ? (
           <div>
             <p className='text-gray-700 mb-3'>
@@ -196,7 +202,14 @@ export default function BookingsPage() {
                 <label
                   htmlFor='scheduledDate'
                   className='mb-1'>
-                  <span className='mb-1 font-medium'>Datum</span>
+                  <span className='mb-1 font-medium'>
+                    Datum{' '}
+                    <span
+                      className='text-[#BB1716] text-2xl'
+                      aria-hidden='true'>
+                      *
+                    </span>{' '}
+                  </span>
                 </label>
                 <DatePicker
                   value={scheduledDate}
@@ -213,7 +226,10 @@ export default function BookingsPage() {
                 <label
                   htmlFor='scheduledTime'
                   className='mb-1'>
-                  <span className='mb-1 font-medium'>Välj tid</span>
+                  <span className='mb-1 font-medium'>
+                    Välj tid
+                    <RedStar />
+                  </span>
                 </label>
                 <TimePicker
                   value={scheduledTime}
@@ -239,23 +255,32 @@ export default function BookingsPage() {
                   name='mode'
                   value='onsite'
                   required
-                  className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm'
+                  className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm cursor-pointer'
                 />
-                <span>Reiki på plats</span>
+                <span>
+                  Reiki på plats
+                  <RedStar />
+                </span>
               </label>
               <label className='inline-flex items-center gap-2 cursor-pointer select-none'>
                 <input
                   type='radio'
                   name='mode'
                   value='online'
-                  className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm'
+                  className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm cursor-pointer'
                 />
-                <span>Reiki online</span>
+                <span>
+                  Reiki online
+                  <RedStar />
+                </span>
               </label>
             </div>
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
               <label className='flex flex-col'>
-                <span className='mb-1'>Förnamn</span>
+                <span className='mb-1'>
+                  Förnamn
+                  <RedStar />
+                </span>
                 <input
                   name='firstName'
                   className='border border-[#2e7d32] rounded-md p-2'
@@ -263,7 +288,10 @@ export default function BookingsPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Efternamn</span>
+                <span className='mb-1'>
+                  Efternamn
+                  <RedStar />
+                </span>
                 <input
                   name='lastName'
                   className='border border-[#2e7d32] rounded-md p-2'
@@ -272,7 +300,10 @@ export default function BookingsPage() {
               </label>
             </div>
             <label className='flex flex-col'>
-              <span className='mb-1'>Gatuadress</span>
+              <span className='mb-1'>
+                Gatuadress
+                <RedStar />
+              </span>
               <input
                 name='street'
                 className='border border-[#2e7d32] rounded-md p-2'
@@ -281,7 +312,10 @@ export default function BookingsPage() {
             </label>
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
               <label className='flex flex-col'>
-                <span className='mb-1'>Postnummer</span>
+                <span className='mb-1'>
+                  Postnummer
+                  <RedStar />
+                </span>
                 <input
                   name='postalCode'
                   className='border border-[#2e7d32] rounded-md p-2'
@@ -289,7 +323,10 @@ export default function BookingsPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>Stad</span>
+                <span className='mb-1'>
+                  Stad
+                  <RedStar />
+                </span>
                 <input
                   name='city'
                   className='border border-[#2e7d32] rounded-md p-2'
@@ -308,7 +345,10 @@ export default function BookingsPage() {
                 />
               </label>
               <label className='flex flex-col'>
-                <span className='mb-1'>E-post</span>
+                <span className='mb-1'>
+                  E-post
+                  <RedStar />
+                </span>
                 <input
                   name='email'
                   type='email'
@@ -324,7 +364,10 @@ export default function BookingsPage() {
                 type='checkbox'
                 className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm'
               />
-              <span>Jag godkänner villkoren</span>
+              <span>
+                Jag godkänner villkoren
+                <RedStar />
+              </span>
             </label>
             <p className='text-sm text-gray-600 -mt-1 text-inter-sans-serif'>
               Jag godkänner villkoren och samtycker till att mina

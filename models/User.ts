@@ -18,6 +18,7 @@ export interface UserDoc extends Document {
   createdAt: Date;
   updatedAt: Date;
   profileImageUrl?: string;
+  profileImagePublicId?: string;
 }
 
 const UserSchema = new Schema<UserDoc>(
@@ -46,6 +47,7 @@ const UserSchema = new Schema<UserDoc>(
     termsAcceptedAt: { type: Date },
     passwordHash: { type: String },
     profileImageUrl: { type: String, trim: true },
+    profileImagePublicId: { type: String, trim: true },
   },
   { timestamps: true },
 );

@@ -38,6 +38,7 @@ In today’s society, mental health issues have spread rapidly. The need for var
 - Argon2 (password hashning)
 - ESLint (code quality)
 - dotenv (environmental variables)
+- Cloudinary
 
 ## Checklist
 
