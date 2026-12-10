@@ -374,7 +374,7 @@ export default function BookingsPage() {
               Jag godkänner villkoren och samtycker till att mina
               personuppgifter lagras i en databas och behandlas enligt GDPR.
             </p>
-            {error && <p className='text-[#BB1716]'>{error}</p>}
+            {error && <p className='text-[#BB1716] text-sm'>{error}</p>}
             <button
               type='submit'
               className='login-button font-bold px-4 py-2 w-fit self-start cursor-pointer'>
