@@ -1,7 +1,7 @@
 'use client';
 
-import RedStar from '@/components/RedStar';
 import DatePicker from '@/components/DatePicker';
+import RedStar from '@/components/RedStar';
 import TimePicker from '@/components/TimePicker';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -183,7 +183,8 @@ export default function BookingsPage() {
         {!isAuthed ? (
           <div>
             <p className='text-gray-600 font-bold mb-3'>
-              Du måste vara <span className="text-[#BB1716]">inloggad</span> för att boka tid.
+              Du måste vara <span className='text-[#BB1716]'>inloggad</span> för
+              att boka tid.
             </p>
             <button
               type='button'
@@ -202,7 +203,7 @@ export default function BookingsPage() {
                 <label
                   htmlFor='scheduledDate'
                   className='mb-1'>
-                  <span className='mb-1 font-medium'>
+                  <span className='mb-1 '>
                     Datum{' '}
                     <span
                       className='text-[#BB1716] text-2xl'
@@ -226,7 +227,7 @@ export default function BookingsPage() {
                 <label
                   htmlFor='scheduledTime'
                   className='mb-1'>
-                  <span className='mb-1 font-medium'>
+                  <span className='mb-1 '>
                     Välj tid
                     <RedStar />
                   </span>
@@ -376,7 +377,7 @@ export default function BookingsPage() {
             {error && <p className='text-[#BB1716]'>{error}</p>}
             <button
               type='submit'
-              className='login-button font-medium w-fit self-start cursor-pointer'>
+              className='login-button font-bold px-4 py-2 w-fit self-start cursor-pointer'>
               Fortsätt
             </button>
           </form>
