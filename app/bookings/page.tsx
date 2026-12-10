@@ -359,11 +359,11 @@ export default function BookingsPage() {
               </label>
             </div>
             {/* Terms acceptance */}
-            <label className='inline-flex items-center gap-2 mt-1 text-inter-sans-serif'>
+            <label className='inline-flex items-center gap-2 mt-1 text-inter-sans-serif cursor-pointer'>
               <input
                 name='termsAccepted'
                 type='checkbox'
-                className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm'
+                className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm cursor-pointer'
               />
               <span>
                 Jag godkänner villkoren
