@@ -166,7 +166,7 @@ export default function LoginPage() {
           <button
             type='submit'
             disabled={submitting}
-            className='login-button px-4 py-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer'>
+            className='login-button font-bold px-4 py-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer'>
             {submitting ? 'Loggar in…' : 'Logga in'}
           </button>
           <button
@@ -325,7 +325,7 @@ export default function LoginPage() {
               <div className='flex gap-3'>
                 <button
                   type='submit'
-                  className='login-button px-4 py-2 cursor-pointer'>
+                  className='login-button font-bold px-4 py-2 cursor-pointer'>
                   Skapa konto
                 </button>
                 <button
