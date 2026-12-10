@@ -153,7 +153,7 @@ export default function BookingsPage() {
   if (status === 'loading') {
     return (
       <div className='fixed inset-0 z-30 flex items-center justify-center backdrop-blur-sm bg-black/20 p-4'>
-        <div className='border-2 border-[#2e7d32] rounded-xl p-6 bg-(--background) text-inter-sans-serif'>
+        <div className='border-2 border-[#174F2A] rounded-xl p-6 bg-(--background) text-inter-sans-serif'>
           Laddar...
         </div>
       </div>
@@ -182,8 +182,8 @@ export default function BookingsPage() {
         </h3>
         {!isAuthed ? (
           <div>
-            <p className='text-gray-700 mb-3'>
-              Du måste vara inloggad för att boka tid.
+            <p className='text-gray-600 font-bold mb-3'>
+              Du måste vara <span className="text-[#BB1716]">inloggad</span> för att boka tid.
             </p>
             <button
               type='button'
@@ -373,7 +373,7 @@ export default function BookingsPage() {
               Jag godkänner villkoren och samtycker till att mina
               personuppgifter lagras i en databas och behandlas enligt GDPR.
             </p>
-            {error && <p className='text-red-600'>{error}</p>}
+            {error && <p className='text-[#BB1716]'>{error}</p>}
             <button
               type='submit'
               className='login-button font-medium w-fit self-start cursor-pointer'>
