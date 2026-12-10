@@ -1,9 +1,16 @@
 'use client';
 
+import Paragraph from '@/components/Paragraph';
+import { useSession } from 'next-auth/react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-export default function ProfilePage() {
+export default function Profile() {
   const router = useRouter();
+  const { data: session, status } = useSession();
+  const isAuthed = status === 'authenticated';
+  const userName = session?.user?.firstName ?? null;
+  const profileImageUrl = session?.user?.profileImageUrl ?? null;
 
   return (
     <div className='fixed inset-0 z-30 flex items-start justify-center backdrop-blur-sm bg-black/20 overflow-y-auto p-4'>
@@ -18,8 +25,42 @@ export default function ProfilePage() {
           </button>
         </div>
         <h1 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-4'>
-          Min profil
+          Välkommen till din profil{userName ? `, ${userName}` : ''}!
         </h1>
+        <hr className='w-full border-t border-2 border-[#174F2A]' />
+        {status === 'loading' ? (
+          <div className='mt-4'>
+            <Paragraph>Laddar profil...</Paragraph>
+          </div>
+        ) : isAuthed ? (
+          <div className='mt-4'>
+            <Paragraph className='text-inter-sans-serif text-base mb-2'>
+              {userName ? `Hej ${userName}!` : 'Hej!'} Här kan du se din
+              profilinformation och hantera dina inställningar.
+            </Paragraph>
+            <div className='mt-4 flex justify-center'>
+              {profileImageUrl ? (
+                <Image
+                  src={profileImageUrl}
+                  alt='Profilbild'
+                  width={64}
+                  height={64}
+                  className='h-16 w-16 rounded-full object-cover'
+                />
+              ) : (
+                <div className='w-16 h-16 rounded-full bg-gray-300 flex items-center justify-center'>
+                  <span className='text-gray-500'>Ingen bild</span>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className='mt-4'>
+            <Paragraph className='text-inter-sans-serif text-base mb-2'>
+              Du måste vara inloggad för att se din profil.
+            </Paragraph>
+          </div>
+        )}
       </section>
     </div>
   );
