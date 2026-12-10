@@ -187,7 +187,7 @@ export default function BookingsPage() {
             </p>
             <button
               type='button'
-              className='login-button font-medium'
+              className='login-button font-bold px-4 py-2 cursor-pointer'
               onClick={() => router.push('/login')}>
               Logga in
             </button>
