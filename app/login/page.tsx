@@ -300,7 +300,7 @@ export default function LoginPage() {
                   name='termsAccepted'
                   type='checkbox'
                   required
-                  className='accent-[#2e7d32] cursor-pointer'
+                  className='h-5 w-5 accent-[#2e7d32] cursor-pointer'
                 />
                 <span>
                   Jag godkänner villkoren{' '}
