@@ -1,8 +1,9 @@
+import ProfileForm from '@/components/ProfileForm';
+import RedCloseButton from '@/components/RedCloseButton';
 import { getSession } from '@/lib/auth';
 import { dbConnect } from '@/lib/mongoose';
 import User from '@/models/User';
 import { redirect } from 'next/navigation';
-import RedCloseButton from '@/components/RedCloseButton';
 
 export default async function ProfilePage() {
   const session = await getSession();
@@ -34,6 +35,7 @@ export default async function ProfilePage() {
         <h1 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-4'>
           Min profil
         </h1>
+        <ProfileForm profileImageUrl={user.profileImageUrl ?? null} />
       </section>
     </div>
   );
