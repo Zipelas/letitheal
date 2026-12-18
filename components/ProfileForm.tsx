@@ -2,18 +2,31 @@
 
 import Image from 'next/image';
 
-type ProfileFormProps = {
+type ProfileData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address: {
+    street: string;
+    city: string;
+    postalCode: string;
+  };
   profileImageUrl: string | null;
+}
+
+type ProfileFormProps = {
+  user: ProfileData;
 };
 
-export default function ProfileForm({ profileImageUrl }: ProfileFormProps) {
+export default function ProfileForm({ user }:  ProfileFormProps) {
   return (
     <form className='space-y-4'>
       <div className='flex items-center gap-4'>
-        {profileImageUrl ? (
+        {user.profileImageUrl ? (
           <Image
-            src={profileImageUrl}
-            alt='Visar användarens profilbild'
+            src={user.profileImageUrl}
+            alt='Profilbild'
             width={120}
             height={120}
             className='h-[120px] w-[120px] rounded-full border-2 border-[#174F2A] object-cover'
