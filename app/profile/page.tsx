@@ -15,7 +15,7 @@ export default async function ProfilePage() {
   await dbConnect();
 
   const user = await User.findOne({ email: session.user.email })
-    .select('firstName lastName email phone addressv profileImageUrl')
+    .select('firstName lastName email phone address profileImageUrl')
     .lean();
 
   if (!user) {
