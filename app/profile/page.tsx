@@ -35,7 +35,7 @@ export default async function ProfilePage() {
         <h1 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-4'>
           Min profil
         </h1>
-        <ProfileForm profileImageUrl={user.profileImageUrl ?? null} />
+        <ProfileForm user={user.profileImageUrl ?? null} />
       </section>
     </div>
   );
