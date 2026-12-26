@@ -1,5 +1,5 @@
-import registerSchema from '@/lib/schemas/registerSchema';
 import { z } from 'zod';
+import registerSchema from '@/lib/schemas/registerSchema';
 
 const profileUpdateSchema = z
   .object({

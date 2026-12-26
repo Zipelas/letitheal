@@ -35,7 +35,20 @@ export default async function ProfilePage() {
         <h1 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-4'>
           Min profil
         </h1>
-        <ProfileForm user={user.profileImageUrl ?? null} />
+        <ProfileForm
+          user={{
+            firstName: user.firstName ?? '',
+            lastName: user.lastName ?? '',
+            email: user.email,
+            phone: user.phone ?? '',
+            address: {
+              street: user.address?.street ?? '',
+              city: user.address?.city ?? '',
+              postalCode: user.address?.postalCode ?? '',
+            },
+            profileImageUrl: user.profileImageUrl ?? null,
+          }}
+        />
       </section>
     </div>
   );
