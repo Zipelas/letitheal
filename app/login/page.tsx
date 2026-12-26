@@ -179,6 +179,7 @@ export default function LoginPage() {
           <div className='flex flex-row items-center gap-8'>
             <span>Logga in med GitHub:</span>
             <button
+              onClick={() => signIn('github', { callbackUrl: '/' })}
               type='button'
               className='mt-2 underline text-inter-sans-serif cursor-pointer'>
               <Image
