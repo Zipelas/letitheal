@@ -6,6 +6,7 @@ import RedStar from '@/components/RedStar';
 import loginSchema from '@/lib/schemas/loginSchema';
 import registerSchema from '@/lib/schemas/registerSchema';
 import { signIn } from 'next-auth/react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -175,6 +176,19 @@ export default function LoginPage() {
             onClick={() => setShowRegister(true)}>
             Skapa konto
           </button>
+          <div className='flex flex-row items-center gap-8'>
+            <span>Logga in med GitHub:</span>
+            <button
+              type='button'
+              className='mt-2 underline text-inter-sans-serif cursor-pointer'>
+              <Image
+                src='/buttons/github_button.svg'
+                alt='Logga in med GitHub'
+                width={150}
+                height={50}
+              />
+            </button>
+          </div>
         </form>
         {showRegister && (
           <div className='mt-6 border-t pt-6'>
