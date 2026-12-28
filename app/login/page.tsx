@@ -69,11 +69,20 @@ export default function LoginPage() {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
-    const parsed = registerSchema.safeParse({
-      ...payload,
+    const payload = {
+      email: formData.get('email'),
+      password: formData.get('password'),
+      firstName: formData.get('firstName'),
+      lastName: formData.get('lastName'),
+      address: {
+        street: formData.get('street'),
+        postalCode: formData.get('postalCode'),
+        city: formData.get('city'),
+      },
+      phone: formData.get('phone') ?? undefined,
       termsAccepted: formData.has('termsAccepted'),
-    });
+    };
+    const parsed = registerSchema.safeParse(payload);
     if (!parsed.success) {
       const firstErr =
         parsed.error.issues[0]?.message ?? 'Ogiltiga inloggningsuppgifter';

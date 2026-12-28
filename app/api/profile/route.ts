@@ -30,7 +30,7 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: message }, { status: 400 });
   }
 
-  const update: Record<string, string> = {};
+  const update: Record<string, string | boolean | Date> = {};
   const data = parsed.data;
 
   if (data.firstName !== undefined) update.firstName = data.firstName;
@@ -46,6 +46,40 @@ export async function PATCH(req: Request) {
   if (data.address?.postalCode !== undefined) {
     update['address.postalCode'] = data.address.postalCode;
   }
+  await dbConnect();
+
+  const existingUser = await User.findOne({ email: session.user.email })
+    .select('termsAccepted')
+    .lean();
+
+  if (!existingUser) {
+    return NextResponse.json(
+      { error: 'Användaren hittades inte' },
+      { status: 404 },
+    );
+  }
+
+  if (!existingUser.termsAccepted) {
+    const hasCompleteProfile =
+      typeof data.firstName === 'string' &&
+      typeof data.lastName === 'string' &&
+      typeof data.address?.street === 'string' &&
+      typeof data.address?.city === 'string' &&
+      typeof data.address?.postalCode === 'string';
+
+    if (!hasCompleteProfile || data.termsAccepted !== true) {
+      return NextResponse.json(
+        {
+          error:
+            'Fyll i namn och adress och godkänn villkoren innan du sparar profilen',
+        },
+        { status: 400 },
+      );
+    }
+
+    update.termsAccepted = true;
+    update.termsAcceptedAt = new Date();
+  }
 
   if (Object.keys(update).length === 0) {
     return NextResponse.json(
@@ -53,8 +87,6 @@ export async function PATCH(req: Request) {
       { status: 400 },
     );
   }
-
-  await dbConnect();
 
   const updatedUser = await User.findOneAndUpdate(
     { email: session.user.email },

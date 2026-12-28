@@ -7,6 +7,7 @@ const profileUpdateSchema = z
     lastName: registerSchema.shape.lastName.optional(),
     phone: registerSchema.shape.phone,
     address: registerSchema.shape.address.partial().strict().optional(),
+    termsAccepted: z.literal(true).optional(),
   })
   .strict();
 
