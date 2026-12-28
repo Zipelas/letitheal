@@ -1,16 +1,40 @@
-import { requireAdmin } from '@/lib/adminAuth';
-import { dbConnect } from '@/lib/mongoose';
 import BookingActions from '@/components/admin/BookingActions';
 import UserActions from '@/components/admin/UserActions';
+import { requireAdmin } from '@/lib/adminAuth';
+import { dbConnect } from '@/lib/mongoose';
 import Booking from '@/models/Booking';
 import User from '@/models/User';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 export default async function AdminPage() {
   const access = await requireAdmin();
 
   if (!access.ok) {
-    redirect(access.status === 401 ? '/login' : '/');
+    if (access.status === 401) {
+      redirect('/login');
+    }
+
+    return (
+      <main className='min-h-screen p-6 text-inter-sans-serif'>
+        <section className='mx-auto max-w-2xl'>
+          <h1 className='text-quicksand-sans-serif text-2xl font-semibold sm:text-3xl'>
+            Åtkomst nekad
+          </h1>
+          <p className='mt-2 text-gray-600'>
+            Du är inloggad, men ditt konto har inte behörighet att visa
+            adminsidan.
+          </p>
+          <div className='mt-4'>
+            <Link
+              href='/'
+              className='login-button font-medium px-4 py-2'>
+              Till startsidan
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
   }
 
   await dbConnect();
