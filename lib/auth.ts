@@ -16,7 +16,7 @@ if (!githubClientId || !githubClientSecret) {
 export const authOptions: NextAuthOptions = {
   session: { strategy: 'jwt' },
   providers: [
-     githubProvider({
+    githubProvider({
       clientId: githubClientId,
       clientSecret: githubClientSecret,
       issuer: 'https://github.com/login/oauth',
@@ -48,6 +48,42 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider !== 'github') return true;
+
+      const githubId = account.providerAccountId;
+      const email = user.email?.trim().toLowerCase();
+
+      if (!githubId || !email) return false;
+
+      await dbConnect();
+
+      const existingGithubUser = await User.findOne({ githubId }).lean();
+
+      if (existingGithubUser) {
+        user.firstName = existingGithubUser.firstName ?? null;
+        user.lastName = existingGithubUser.lastName ?? null;
+        user.profileImageUrl =
+          existingGithubUser.profileImageUrl ?? user.image ?? null;
+        return true;
+      }
+
+      const existingEmailUser = await User.findOne({ email }).select('_id').lean();
+      if (existingEmailUser) return false;
+
+      const createdUser = await User.create({
+        githubId,
+        email,
+        role: 'user',
+        termsAccepted: false,
+        profileImageUrl: user.image ?? undefined,
+      });
+
+      user.profileImageUrl = createdUser.profileImageUrl ?? null;
+      user.firstName = createdUser.firstName ?? null;
+      user.lastName = createdUser.lastName ?? null;
+      return true;
+    },
     async jwt({ token, user }) {
       if (user) {
         token.profileImageUrl = user.profileImageUrl ?? null;

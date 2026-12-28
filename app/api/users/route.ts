@@ -1,4 +1,5 @@
 import { dbConnect } from '@/lib/mongoose';
+import registerSchema from '@/lib/schemas/registerSchema';
 import User from '@/models/User';
 import argon2 from 'argon2';
 import { NextRequest, NextResponse } from 'next/server';
@@ -14,20 +15,26 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  await dbConnect();
-  const body = (await req.json().catch(() => null)) as null | {
-    email?: string;
-    password?: string;
-    firstName?: string;
-    lastName?: string;
-    address?: { street?: string; city?: string; postalCode?: string };
-    phone?: string;
-    termsAccepted?: boolean;
-    role?: 'user' | 'admin';
-  };
-
-  if (!body) {
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
+  }
+
+  const parsed = registerSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? 'Invalid user data' },
+      { status: 400 },
+    );
+  }
+
+  if (!parsed.data.termsAccepted) {
+    return NextResponse.json(
+      { error: 'termsAccepted must be true' },
+      { status: 400 },
+    );
   }
 
   const {
@@ -37,28 +44,9 @@ export async function POST(req: NextRequest) {
     lastName,
     address,
     phone,
-    termsAccepted,
-    role,
-  } = body;
+  } = parsed.data;
 
-  if (!email)
-    return NextResponse.json({ error: 'email is required' }, { status: 400 });
-  if (!/.+@.+\..+/.test(email))
-    return NextResponse.json({ error: 'invalid email' }, { status: 400 });
-
-  if (!password || typeof password !== 'string' || password.length < 8) {
-    return NextResponse.json(
-      { error: 'password min length 8' },
-      { status: 400 },
-    );
-  }
-
-  if (termsAccepted !== true) {
-    return NextResponse.json(
-      { error: 'termsAccepted must be true' },
-      { status: 400 },
-    );
-  }
+  await dbConnect();
 
   const existing = await User.findOne({ email }).lean();
   if (existing) {
@@ -77,7 +65,7 @@ export async function POST(req: NextRequest) {
     lastName,
     address,
     phone,
-    role: role === 'admin' ? 'admin' : 'user',
+    role: 'user',
     termsAccepted: true,
     termsAcceptedAt: new Date(),
   });

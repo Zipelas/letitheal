@@ -2,13 +2,14 @@ import { type Document, Schema, model, models } from 'mongoose';
 import 'server-only';
 
 export interface UserDoc extends Document {
-  firstName: string;
-  lastName: string;
-  address: {
-    street: string;
-    city: string;
-    postalCode: string;
+  firstName?: string;
+  lastName?: string;
+  address?: {
+    street?: string;
+    city?: string;
+    postalCode?: string;
   };
+  githubId?: string;
   phone?: string;
   email: string;
   role: 'user' | 'admin';
@@ -23,13 +24,44 @@ export interface UserDoc extends Document {
 
 const UserSchema = new Schema<UserDoc>(
   {
-    firstName: { type: String, trim: true, required: true },
-    lastName: { type: String, trim: true, required: true },
-    address: {
-      street: { type: String, trim: true, required: true },
-      city: { type: String, trim: true, required: true },
-      postalCode: { type: String, trim: true, required: true },
+    firstName: {
+      type: String,
+      trim: true,
+      required: function () {
+        return !this.githubId;
+      },
     },
+    lastName: {
+      type: String,
+      trim: true,
+      required: function () {
+        return !this.githubId;
+      },
+    },
+    address: {
+      street: {
+        type: String,
+        trim: true,
+        required: function () {
+          return !this.githubId;
+        },
+      },
+      city: {
+        type: String,
+        trim: true,
+        required: function () {
+          return !this.githubId;
+        },
+      },
+      postalCode: {
+        type: String,
+        trim: true,
+        required: function () {
+          return !this.githubId;
+        },
+      },
+    },
+    githubId: { type: String, unique: true, sparse: true },
     phone: { type: String, trim: true },
     email: {
       type: String,

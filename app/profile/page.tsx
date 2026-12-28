@@ -15,7 +15,9 @@ export default async function ProfilePage() {
   await dbConnect();
 
   const user = await User.findOne({ email: session.user.email })
-    .select('firstName lastName email phone address profileImageUrl')
+    .select(
+      'firstName lastName email phone address profileImageUrl termsAccepted',
+    )
     .lean();
 
   if (!user) {
@@ -47,6 +49,7 @@ export default async function ProfilePage() {
               postalCode: user.address?.postalCode ?? '',
             },
             profileImageUrl: user.profileImageUrl ?? null,
+            termsAccepted: user.termsAccepted,
           }}
         />
       </section>

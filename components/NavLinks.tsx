@@ -69,6 +69,16 @@ export default function NavLinks({
       {isAuthed && (
         <li>
           <Link
+            href='/profile'
+            className={linkClassName}
+            onClick={onLinkClick}>
+            Min profil
+          </Link>
+        </li>
+      )}
+      {isAuthed && (
+        <li>
+          <Link
             href='/bookings'
             className={linkClassName}
             onClick={onLinkClick}>

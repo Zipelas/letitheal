@@ -15,6 +15,7 @@ type ProfileData = {
     postalCode: string;
   };
   profileImageUrl: string | null;
+  termsAccepted: boolean;
 };
 
 type ProfileFormProps = {
@@ -22,7 +23,6 @@ type ProfileFormProps = {
 };
 
 export default function ProfileForm({ user }: ProfileFormProps) {
-
   const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -41,6 +41,9 @@ export default function ProfileForm({ user }: ProfileFormProps) {
         city: String(formData.get('city') ?? ''),
         postalCode: String(formData.get('postalCode') ?? ''),
       },
+      ...(!user.termsAccepted && {
+        termsAccepted: formData.has('termsAccepted'),
+      }),
     };
 
     setIsSaving(true);
@@ -73,7 +76,7 @@ export default function ProfileForm({ user }: ProfileFormProps) {
     <form
       onSubmit={handleSubmit}
       className='space-y-4'>
-      <div className='flex items-center gap-4'>
+      <div className='flex flex-col gap-4'>
         {user.profileImageUrl ? (
           <Image
             src={user.profileImageUrl}
@@ -153,6 +156,24 @@ export default function ProfileForm({ user }: ProfileFormProps) {
 
         <p>E-post: {user.email} (ändras via ett separat verifieringsflöde)</p>
 
+        {!user.termsAccepted && (
+          <>
+            <label className='inline-flex items-center gap-2 cursor-pointer'>
+              <input
+                name='termsAccepted'
+                type='checkbox'
+                required
+                className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm cursor-pointer'
+              />
+              <span>Jag godkänner villkoren</span>
+            </label>
+            <p className='text-sm text-gray-600'>
+              Jag samtycker till att mina personuppgifter lagras och behandlas
+              enligt GDPR.
+            </p>
+          </>
+        )}
+
         <button
           type='submit'
           disabled={isSaving}
@@ -161,7 +182,6 @@ export default function ProfileForm({ user }: ProfileFormProps) {
         </button>
 
         <p aria-live='polite'>{message}</p>
-
       </div>
     </form>
   );
