@@ -16,7 +16,7 @@ if (!githubClientId || !githubClientSecret) {
 export const authOptions: NextAuthOptions = {
   session: { strategy: 'jwt' },
   providers: [
-    githubProvider({
+     githubProvider({
       clientId: githubClientId,
       clientSecret: githubClientSecret,
       issuer: 'https://github.com/login/oauth',
