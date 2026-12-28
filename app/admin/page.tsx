@@ -10,3 +10,7 @@ export default function AdminPage() {
     if (!access.ok) {
         redirect(access.status === 401 ? '/login' : '/');
     }
+
+    await dbConnect();
+
+    
