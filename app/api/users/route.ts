@@ -49,14 +49,14 @@ export async function POST(req: NextRequest) {
   if (!password || typeof password !== 'string' || password.length < 8) {
     return NextResponse.json(
       { error: 'password min length 8' },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
   if (termsAccepted !== true) {
     return NextResponse.json(
       { error: 'termsAccepted must be true' },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
   if (existing) {
     return NextResponse.json(
       { error: 'email already in use' },
-      { status: 409 }
+      { status: 409 },
     );
   }
 
@@ -116,7 +116,7 @@ export async function PUT(req: NextRequest) {
   if (!id || typeof id !== 'string') {
     return NextResponse.json(
       { error: 'id is required (query ?id= or in body)' },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -132,7 +132,7 @@ export async function PUT(req: NextRequest) {
   if (typeof body.termsAccepted === 'boolean') {
     return NextResponse.json(
       { error: 'termsAccepted cannot be changed via PUT' },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -141,7 +141,7 @@ export async function PUT(req: NextRequest) {
     if (body.password.length < 8)
       return NextResponse.json(
         { error: 'password min length 8' },
-        { status: 400 }
+        { status: 400 },
       );
     const passwordHash = await argon2.hash(body.password);
     update.passwordHash = passwordHash;
@@ -154,6 +154,7 @@ export async function PUT(req: NextRequest) {
   const updated = await User.findByIdAndUpdate(id, update, {
     new: true,
     projection: { passwordHash: 0 },
+    runValidators: true,
   }).lean();
   if (!updated) {
     return NextResponse.json({ error: 'User not found' }, { status: 404 });
@@ -168,7 +169,7 @@ export async function DELETE(req: NextRequest) {
   if (!id || typeof id !== 'string') {
     return NextResponse.json(
       { error: 'id is required as query ?id=' },
-      { status: 400 }
+      { status: 400 },
     );
   }
 

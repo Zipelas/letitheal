@@ -19,18 +19,20 @@ const registerSchema = z.object({
     .string({ required_error: 'Efternamn är obligatorisk' })
     .trim()
     .min(1, 'Efternamn är obligatorisk'),
-  street: z
-    .string({ required_error: 'Gatuadress är obligatorisk' })
-    .trim()
-    .min(1, 'Gatuadress är obligatorisk'),
-  postalCode: z
-    .string({ required_error: 'Postnummer är obligatorisk' })
-    .trim()
-    .min(1, 'Postnummer är obligatorisk'),
-  city: z
-    .string({ required_error: 'Stad är obligatorisk' })
-    .trim()
-    .min(1, 'Stad är obligatorisk'),
+  address: z.object({
+    street: z
+      .string({ required_error: 'Gatuadress är obligatorisk' })
+      .trim()
+      .min(1, 'Gatuadress är obligatorisk'),
+    postalCode: z
+      .string({ required_error: 'Postnummer är obligatoriskt' })
+      .trim()
+      .min(1, 'Postnummer är obligatoriskt'),
+    city: z
+      .string({ required_error: 'Stad är obligatorisk' })
+      .trim()
+      .min(1, 'Stad är obligatorisk'),
+  }),
   phone: z
     .string()
     .trim()

@@ -1,7 +1,8 @@
 'use client';
 
-import RedStar from '@/components/RedStar';
 import DatePicker from '@/components/DatePicker';
+import RedCloseButton from '@/components/RedCloseButton';
+import RedStar from '@/components/RedStar';
 import TimePicker from '@/components/TimePicker';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -153,7 +154,7 @@ export default function BookingsPage() {
   if (status === 'loading') {
     return (
       <div className='fixed inset-0 z-30 flex items-center justify-center backdrop-blur-sm bg-black/20 p-4'>
-        <div className='border-2 border-[#2e7d32] rounded-xl p-6 bg-(--background) text-inter-sans-serif'>
+        <div className='border-2 border-[#174F2A] rounded-xl p-6 bg-(--background) text-inter-sans-serif'>
           Laddar...
         </div>
       </div>
@@ -164,13 +165,7 @@ export default function BookingsPage() {
     <div className='fixed inset-0 z-30 flex items-start justify-center backdrop-blur-sm bg-black/20 overflow-y-auto p-4'>
       <section className='relative border-2 border-[#174F2A] rounded-xl w-full sm:max-w-md lg:w-[70vw] lg:max-w-none mx-auto p-6 text-inter-sans-serif bg-(--background) shadow-lg my-8 max-h-[90vh] overflow-y-auto'>
         <div className='sticky top-0 z-10 -mt-2 -mr-2 mb-2 flex justify-end bg-transparent'>
-          <button
-            aria-label='Stäng'
-            title='Stäng'
-            onClick={() => router.back()}
-            className='h-8 w-8 rounded-full bg-[#BB1716] text-white flex items-center justify-center leading-none hover:bg-[#980e0e] focus:outline-none focus:ring-2 focus:ring-red-500 cursor-pointer'>
-            ×
-          </button>
+          <RedCloseButton />
         </div>
         <h1 className='text-quicksand-sans-serif text-2xl sm:text-3xl font-semibold mb-4'>
           Boka tid
@@ -182,12 +177,13 @@ export default function BookingsPage() {
         </h3>
         {!isAuthed ? (
           <div>
-            <p className='text-gray-700 mb-3'>
-              Du måste vara inloggad för att boka tid.
+            <p className='text-gray-600 font-bold mb-3'>
+              Du måste vara <span className='text-[#BB1716]'>inloggad</span> för
+              att boka tid.
             </p>
             <button
               type='button'
-              className='login-button font-medium'
+              className='login-button font-bold px-4 py-2 cursor-pointer'
               onClick={() => router.push('/login')}>
               Logga in
             </button>
@@ -202,7 +198,7 @@ export default function BookingsPage() {
                 <label
                   htmlFor='scheduledDate'
                   className='mb-1'>
-                  <span className='mb-1 font-medium'>
+                  <span className='mb-1 '>
                     Datum{' '}
                     <span
                       className='text-[#BB1716] text-2xl'
@@ -226,7 +222,7 @@ export default function BookingsPage() {
                 <label
                   htmlFor='scheduledTime'
                   className='mb-1'>
-                  <span className='mb-1 font-medium'>
+                  <span className='mb-1 '>
                     Välj tid
                     <RedStar />
                   </span>
@@ -358,11 +354,11 @@ export default function BookingsPage() {
               </label>
             </div>
             {/* Terms acceptance */}
-            <label className='inline-flex items-center gap-2 mt-1 text-inter-sans-serif'>
+            <label className='inline-flex items-center gap-2 mt-1 text-inter-sans-serif cursor-pointer'>
               <input
                 name='termsAccepted'
                 type='checkbox'
-                className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm'
+                className='h-5 w-5 accent-[#2e7d32] border-2 border-[#2e7d32] rounded-sm cursor-pointer'
               />
               <span>
                 Jag godkänner villkoren
@@ -373,10 +369,10 @@ export default function BookingsPage() {
               Jag godkänner villkoren och samtycker till att mina
               personuppgifter lagras i en databas och behandlas enligt GDPR.
             </p>
-            {error && <p className='text-red-600'>{error}</p>}
+            {error && <p className='text-[#BB1716] text-sm'>{error}</p>}
             <button
               type='submit'
-              className='login-button font-medium w-fit self-start cursor-pointer'>
+              className='login-button font-bold px-4 py-2 w-fit self-start cursor-pointer'>
               Fortsätt
             </button>
           </form>

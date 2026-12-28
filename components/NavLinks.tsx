@@ -37,7 +37,7 @@ export default function NavLinks({
               ? 'flex items-center gap-2'
               : 'flex w-full items-center justify-between'
           }>
-          {userName && <span className='font-bold'>{userName}</span>}
+          {userName && <span className='font-bold text-inter-sans-serif'>{userName}</span>}
           {profileImageUrl && (
             <Image
               src={profileImageUrl}

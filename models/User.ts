@@ -2,12 +2,12 @@ import { type Document, Schema, model, models } from 'mongoose';
 import 'server-only';
 
 export interface UserDoc extends Document {
-  firstName?: string;
-  lastName?: string;
-  address?: {
-    street?: string;
-    city?: string;
-    postalCode?: string;
+  firstName: string;
+  lastName: string;
+  address: {
+    street: string;
+    city: string;
+    postalCode: string;
   };
   phone?: string;
   email: string;
@@ -23,12 +23,12 @@ export interface UserDoc extends Document {
 
 const UserSchema = new Schema<UserDoc>(
   {
-    firstName: { type: String, trim: true },
-    lastName: { type: String, trim: true },
+    firstName: { type: String, trim: true, required: true },
+    lastName: { type: String, trim: true, required: true },
     address: {
-      street: { type: String, trim: true },
-      city: { type: String, trim: true },
-      postalCode: { type: String, trim: true },
+      street: { type: String, trim: true, required: true },
+      city: { type: String, trim: true, required: true },
+      postalCode: { type: String, trim: true, required: true },
     },
     phone: { type: String, trim: true },
     email: {

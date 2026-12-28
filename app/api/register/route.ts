@@ -1,6 +1,6 @@
 import { dbConnect } from '@/lib/mongoose';
-import registerSchema from '@/lib/schemas/registerSchema';
 import { uploadProfileImage } from '@/lib/profileImage';
+import registerSchema from '@/lib/schemas/registerSchema';
 import User from '@/models/User';
 import argon2 from 'argon2';
 import { fileTypeFromBuffer } from 'file-type';
@@ -28,9 +28,11 @@ export async function POST(req: Request) {
     const rawData = {
       firstName: formData.get('firstName') ?? undefined,
       lastName: formData.get('lastName') ?? undefined,
-      street: formData.get('street') ?? undefined,
-      postalCode: formData.get('postalCode') ?? undefined,
-      city: formData.get('city') ?? undefined,
+      address: {
+        street: formData.get('street') ?? undefined,
+        postalCode: formData.get('postalCode') ?? undefined,
+        city: formData.get('city') ?? undefined,
+      },
       phone: formData.get('phone') ?? undefined,
       email: formData.get('email') ?? undefined,
       password: formData.get('password') ?? undefined,
@@ -46,9 +48,7 @@ export async function POST(req: Request) {
       password,
       firstName,
       lastName,
-      street,
-      postalCode,
-      city,
+      address,
       phone,
       email,
       termsAccepted,
@@ -114,11 +114,7 @@ export async function POST(req: Request) {
     const user = await User.create({
       firstName,
       lastName,
-      address: {
-        street,
-        city,
-        postalCode,
-      },
+      address,
       phone: phone ? normalizePhone(phone) : undefined,
       email,
       termsAccepted: !!termsAccepted,
