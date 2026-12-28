@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/adminAuth';
 import { dbConnect } from '@/lib/mongoose';
 import registerSchema from '@/lib/schemas/registerSchema';
 import User from '@/models/User';
@@ -7,6 +8,14 @@ import { NextRequest, NextResponse } from 'next/server';
 export const runtime = 'nodejs';
 
 export async function GET() {
+  const access = await requireAdmin();
+
+  if (!access) {
+    return NextResponse.json(
+      { error: access.error },
+      { status: access.status },
+    );
+  }
   await dbConnect();
   const users = await User.find({}, { passwordHash: 0 })
     .sort({ createdAt: -1 })
@@ -15,6 +24,15 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const access = await requireAdmin();
+
+  if (!access.ok) {
+    return NextResponse.json(
+      { error: access.error },
+      { status: access.status },
+    );
+  }
+
   let body: unknown;
   try {
     body = await req.json();
@@ -37,14 +55,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const {
-    email,
-    password,
-    firstName,
-    lastName,
-    address,
-    phone,
-  } = parsed.data;
+  const { email, password, firstName, lastName, address, phone } = parsed.data;
 
   await dbConnect();
 
@@ -86,6 +97,15 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
+  const access = await requireAdmin();
+
+  if (!access.ok) {
+    return NextResponse.json(
+      { error: access.error },
+      { status: access.status },
+    );
+  }
+
   await dbConnect();
   const url = new URL(req.url);
   const idFromQuery = url.searchParams.get('id');
@@ -151,6 +171,15 @@ export async function PUT(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const access = await requireAdmin();
+
+  if (!access.ok) {
+    return NextResponse.json(
+      { error: access.error },
+      { status: access.status },
+    );
+  }
+
   await dbConnect();
   const url = new URL(req.url);
   const id = url.searchParams.get('id');
