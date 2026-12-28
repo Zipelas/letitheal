@@ -10,7 +10,7 @@ export const runtime = 'nodejs';
 export async function GET() {
   const access = await requireAdmin();
 
-  if (!access) {
+  if (!access.ok) {
     return NextResponse.json(
       { error: access.error },
       { status: access.status },
