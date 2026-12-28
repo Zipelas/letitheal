@@ -4,10 +4,24 @@ import argon2 from 'argon2';
 import type { NextAuthOptions } from 'next-auth';
 import { getServerSession } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
+import githubProvider from 'next-auth/providers/github';
+
+const githubClientId = process.env.GITHUB_ID;
+const githubClientSecret = process.env.GITHUB_SECRET;
+
+if (!githubClientId || !githubClientSecret) {
+  throw new Error('GITHUB_ID and GITHUB_SECRET must be set');
+}
 
 export const authOptions: NextAuthOptions = {
   session: { strategy: 'jwt' },
   providers: [
+     githubProvider({
+      clientId: githubClientId,
+      clientSecret: githubClientSecret,
+      issuer: 'https://github.com/login/oauth',
+    }),
+
     Credentials({
       name: 'Credentials',
       credentials: {
