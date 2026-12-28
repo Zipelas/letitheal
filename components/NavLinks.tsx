@@ -5,6 +5,7 @@ import Link from 'next/link';
 import AuthButton from './AuthButton';
 
 type NavLinksProps = {
+  isAdmin: boolean;
   isAuthed: boolean;
   profileImageUrl: string | null;
   userName: string | null;
@@ -18,6 +19,7 @@ export default function NavLinks({
   userName,
   layout,
   onLinkClick,
+  isAdmin,
 }: NavLinksProps) {
   const isDesktop = layout === 'desktop';
   const linkClassName = isDesktop
@@ -37,7 +39,9 @@ export default function NavLinks({
               ? 'flex items-center gap-2'
               : 'flex w-full items-center justify-between'
           }>
-          {userName && <span className='font-bold text-inter-sans-serif'>{userName}</span>}
+          {userName && (
+            <span className='font-bold text-inter-sans-serif'>{userName}</span>
+          )}
           {profileImageUrl && (
             <Image
               src={profileImageUrl}
@@ -93,6 +97,16 @@ export default function NavLinks({
             className={linkClassName}
             onClick={onLinkClick}>
             Mina bokningar
+          </Link>
+        </li>
+      )}
+      {isAdmin && (
+        <li>
+          <Link
+            href='/admin'
+            className={linkClassName}
+            onClick={onLinkClick}>
+            Admin
           </Link>
         </li>
       )}

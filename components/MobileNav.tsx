@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import NavLinks from './NavLinks';
 
 type MobileNavProps = {
+  isAdmin: boolean;
   isAuthed: boolean;
   profileImageUrl: string | null;
   userName: string | null;
 };
 
 export default function MobileNav({
+  isAdmin,
   isAuthed,
   profileImageUrl,
   userName,
@@ -73,6 +75,7 @@ export default function MobileNav({
         aria-label='Mobil meny'>
         <ul className='flex flex-col gap-1 p-4'>
           <NavLinks
+            isAdmin={isAdmin}
             isAuthed={isAuthed}
             profileImageUrl={profileImageUrl}
             userName={userName}
