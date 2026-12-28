@@ -26,4 +26,36 @@ export default async function AdminPage() {
       .lean(),
   ]);
 
-  
+  return (
+    <main className='min-h-screen p-6'>
+      <h1 className='font-bold var(--font-quicksand-sans-serif)'>Admin</h1>
+
+      <section className='mt-8'>
+        <h2 className='font-semibold var(--font-quicksand-sans-serif)'>
+          Bokningar
+        </h2>
+        <ul className='mt-3 space-y-2'>
+          {bookings.map((booking) => (
+            <li key={String(booking._id)}>
+              {booking.firstName} {booking.lastName} — {booking.email} —{' '}
+              {booking.status}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className='mt-8'>
+        <h2 className='font-semibold var(--font-quicksand-sans-serif)'>
+          Användare
+        </h2>
+        <ul className='mt-3 space-y-2'>
+          {users.map((user) => (
+            <li key={String(user._id)}>
+              {user.firstName} {user.lastName} — {user.email} — {user.role}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}
