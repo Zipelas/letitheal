@@ -1,4 +1,5 @@
 import { dbConnect } from '@/lib/mongoose';
+import { requireAdmin } from '@/lib/adminAuth';
 import Booking from '@/models/Booking';
 import User from '@/models/User';
 import mongoose from 'mongoose';
@@ -7,10 +8,16 @@ import { z } from 'zod';
 
 export const runtime = 'nodejs';
 
-// Minimal API stubs to satisfy Next.js module requirements
-// TODO: Implement real booking CRUD
 export async function GET(req: Request) {
   try {
+    const access = await requireAdmin();
+    if (!access.ok) {
+      return NextResponse.json(
+        { error: access.error },
+        { status: access.status },
+      );
+    }
+
     const url = new URL(req.url);
     const userIdParam = url.searchParams.get('userId');
     const emailParam = url.searchParams.get('email');
@@ -195,6 +202,14 @@ export async function POST(req: Request) {
 // Update booking via query id (supports requests.rest)
 export async function PUT(req: Request) {
   try {
+    const access = await requireAdmin();
+    if (!access.ok) {
+      return NextResponse.json(
+        { error: access.error },
+        { status: access.status },
+      );
+    }
+
     const url = new URL(req.url);
     const id = url.searchParams.get('id');
 
@@ -213,8 +228,8 @@ export async function PUT(req: Request) {
     }
 
     const UpdateSchema = z.object({
-      firstName: z.string().trim().optional(),
-      lastName: z.string().trim().optional(),
+      firstName: z.string().trim().min(1).optional(),
+      lastName: z.string().trim().min(1).optional(),
       address: z
         .object({
           street: z.string().trim().optional(),
@@ -239,13 +254,17 @@ export async function PUT(req: Request) {
     }
 
     const update: Record<string, unknown> = {};
-    if (parsed.data.firstName) update.firstName = parsed.data.firstName;
-    if (parsed.data.lastName) update.lastName = parsed.data.lastName;
+    if (parsed.data.firstName !== undefined)
+      update.firstName = parsed.data.firstName;
+    if (parsed.data.lastName !== undefined)
+      update.lastName = parsed.data.lastName;
     if (parsed.data.address) update.address = parsed.data.address;
-    if (parsed.data.phone) update.phone = normalizePhone(parsed.data.phone);
-    if (parsed.data.email) update.email = parsed.data.email.toLowerCase();
-    if (parsed.data.mode) update.mode = parsed.data.mode;
-    if (parsed.data.status) update.status = parsed.data.status;
+    if (parsed.data.phone !== undefined)
+      update.phone = normalizePhone(parsed.data.phone);
+    if (parsed.data.email !== undefined)
+      update.email = parsed.data.email.toLowerCase();
+    if (parsed.data.mode !== undefined) update.mode = parsed.data.mode;
+    if (parsed.data.status !== undefined) update.status = parsed.data.status;
     if (parsed.data.scheduledAt) {
       const d = new Date(parsed.data.scheduledAt);
       if (Number.isNaN(d.getTime())) {
@@ -268,6 +287,14 @@ export async function PUT(req: Request) {
 // Delete booking via query id (supports requests.rest)
 export async function DELETE(req: Request) {
   try {
+    const access = await requireAdmin();
+    if (!access.ok) {
+      return NextResponse.json(
+        { error: access.error },
+        { status: access.status },
+      );
+    }
+
     const url = new URL(req.url);
     const id = url.searchParams.get('id');
     if (!id || !mongoose.Types.ObjectId.isValid(id)) {

@@ -3,6 +3,7 @@ import { dbConnect } from '@/lib/mongoose';
 import registerSchema from '@/lib/schemas/registerSchema';
 import User from '@/models/User';
 import argon2 from 'argon2';
+import mongoose from 'mongoose';
 import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
@@ -121,10 +122,33 @@ export async function PUT(req: NextRequest) {
   }>;
 
   const id = body.id ?? idFromQuery ?? undefined;
-  if (!id || typeof id !== 'string') {
+  if (!id || typeof id !== 'string' || !mongoose.Types.ObjectId.isValid(id)) {
     return NextResponse.json(
-      { error: 'id is required (query ?id= or in body)' },
+      { error: 'A valid id is required (query ?id= or in body)' },
       { status: 400 },
+    );
+  }
+
+  const targetUser = await User.findById(id).select('_id role').lean();
+  if (!targetUser) {
+    return NextResponse.json({ error: 'User not found' }, { status: 404 });
+  }
+
+  if (id === access.userId && body.role === 'user') {
+    return NextResponse.json(
+      { error: 'You cannot remove your own admin role' },
+      { status: 400 },
+    );
+  }
+
+  if (
+    targetUser.role === 'admin' &&
+    body.role === 'user' &&
+    (await User.countDocuments({ role: 'admin' })) <= 1
+  ) {
+    return NextResponse.json(
+      { error: 'At least one admin account must remain' },
+      { status: 409 },
     );
   }
 
@@ -183,10 +207,32 @@ export async function DELETE(req: NextRequest) {
   await dbConnect();
   const url = new URL(req.url);
   const id = url.searchParams.get('id');
-  if (!id || typeof id !== 'string') {
+  if (!id || !mongoose.Types.ObjectId.isValid(id)) {
     return NextResponse.json(
-      { error: 'id is required as query ?id=' },
+      { error: 'A valid id is required as query ?id=' },
       { status: 400 },
+    );
+  }
+
+  if (id === access.userId) {
+    return NextResponse.json(
+      { error: 'You cannot delete your own admin account' },
+      { status: 400 },
+    );
+  }
+
+  const targetUser = await User.findById(id).select('_id role').lean();
+  if (!targetUser) {
+    return NextResponse.json({ error: 'User not found' }, { status: 404 });
+  }
+
+  if (
+    targetUser.role === 'admin' &&
+    (await User.countDocuments({ role: 'admin' })) <= 1
+  ) {
+    return NextResponse.json(
+      { error: 'At least one admin account must remain' },
+      { status: 409 },
     );
   }
 
